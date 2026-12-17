@@ -1,0 +1,380 @@
+\section{From a bounded path to a longer cycle}\label{sec:descent}
+
+We give the deduction of the theorem first. Four results proved below
+supply its ingredients. We state here exactly what we use. The main
+point of the deduction is to arrange that the same integer \(M\)
+occurs in both the upper and the lower bound on the cycle order.
+
+\subsection{The four inputs}
+
+\paragraph{A reduction at one degree (Proposition~\ref{prop:target}).}
+Suppose a strong oriented graph with both minimum degrees at least
+\(d\ge 10\) has no cycle of order greater than \(2d\).
+There is a strong oriented graph \(W\) on at least two vertices,
+with a vertex \(r\) and nonnegative integer charges \(\alpha(x)\).
+Writing \(A=\max_x\alpha(x)>0\), we have
+\begin{align*}
+ d^-_W(x)+\alpha(x)&\ge d &&\text{for all }x,\\
+ \lambda_W(x,r)+\alpha(x)&\le d &&\text{if }\alpha(x)>0,\\
+ H_W(x)+A&\le 2d-1 &&\text{if }\alpha(x)=A .
+\end{align*}
+Thus a charge pays for missing parents, at the price of an upper
+bound on paths to one vertex. A largest charge also gives
+a bound on paths with unrestricted last vertex.
+
+\paragraph{Paths from a root (Lemma~\ref{lem:constant}).}
+Let \(F\) be a strong oriented graph of order at least two with
+root \(r\). Some vertices may have fewer than \(t\) parents if
+their paths back to the root are short. More precisely, if
+\[
+ d^-_F(x)\ge \min\{t,\lambda_F(x,r)\}\qquad(x\ne r)
+\]
+then \(H_F(r)\ge 2t-o(t)\). Here and below a lower bound of
+this form allows an error depending only on \(t\), with ratio to
+\(t\) tending to zero.
+
+\paragraph{A large set on a cycle (Proposition~\ref{gr:groups}).}
+Suppose \(k\to\infty\), a strong oriented graph \(D\) has minimum
+outdegree at least \(k-o(k)\), and all paths ending at one prescribed
+vertex have order at most \(2k+o(k)\). On a subsequence we obtain
+a set \(K\) of \(2k+o(k)\) vertices with a spanning cycle in
+\(D[K]\). A partition of \(K\) into singletons and pairs
+\(b_i\to a_i\) satisfies the degree conditions of
+Definition~\ref{gr:structure}. We call the parts \emph{groups}.
+For now only the following consequences are needed.
+\begin{itemize}
+\item In \(D[K]\) any prescribed vertices in different groups, in
+either specified order, are joined by a path on at least \(|K|-2\)
+vertices. There is also such a path from \(a_i\) to \(b_i\).
+\item Each \(b_i\) has parents in a positive proportion of the groups.
+\end{itemize}
+The properties persist after discarding \(o(k)\) whole groups,
+using the remaining set in place of \(K\).
+
+\paragraph{Packing and closing (Proposition~\ref{pk:packing}).}
+In such a strong graph with the group structure just described,
+let \(M=o(k)\) be a positive integer. Suppose the minimum outdegree
+is at least \(k-M+1\), and two vertices \(r_1,r_2\), possibly equal,
+have the following property. For each vertex \(x\) of outdegree
+less than \(k\), for at least one \(i\) every path from \(r_i\) to
+\(x\) has order at most \(k+1\). Suppose also that for some
+set \(X\) of \(o(k)\) vertices every cycle in \(D-(K\cup X)\)
+has order at most \(L=o(k)\). Then for all sufficiently large
+terms \(D\) has a cycle of order at least \(2k-M+1\).
+
+The cycle condition will help us extend a path outside \(K\cup X\).
+Its end can send to at most \(L\) vertices on the new segment,
+since the arc to the earliest of them closes a cycle. We will
+take \(X\) from two short paths leading into \(K\) in the
+original direction.
+
+\subsection{One path containing the outside parents}\label{sec:starts}
+
+Suppose Theorem~\ref{thm:main} fails for a sequence \(d\to\infty\).
+Apply the first input to obtain \(W,r,\alpha,A\). We keep this
+graph and its charges fixed. As we pass to smaller regions, a
+single path will record all the parents left outside. Its order
+bounds how many parents we have lost and how much of a path
+we can still use inside.
+
+Add a vertex \(s\) with no parents, sending precisely to the
+vertices of charge \(A\). Give every path from \(s\) a \emph{score}
+equal to its order plus \(A-1\). Its score is at most \(2d-1\)
+by the bound on paths from a largest start. This holds also for
+the singleton \(s\), since \(A\le d-1\).
+
+For each \(d\) choose a positive integer \(C=C(d)=o(d)\)
+bounding the error in Lemma~\ref{lem:constant} simultaneously
+at all parameters \(1\le t\le d\). Indeed, take the largest
+error up to \(d\), rounding up and allowing at least one.
+For any \(\varepsilon>0\), all but a fixed initial range give
+errors at most \(\varepsilon d\), and the initial range contributes
+a bounded error.
+
+Choose a nonempty strong induced subgraph \(S\) of \(W\), a target
+\(u\in S\) and a path \(P=p_1\ldots p_m\) from \(p_1=s\)
+disjoint from \(S\). We minimize \(|S|\) over all these choices
+subject to the following conditions.
+\begin{itemize}
+\item All outside parents of \(S\) in the enlarged graph lie on \(P\).
+\item Following a prefix of \(P\), then entering \(S\) and staying
+there up to \(u\), gives score at most \(d\). In other words,
+\begin{equation}\label{de:prefix}
+        A+i-1+\lambda_S(x,u)\le d
+        \qquad(p_i\to x,\ x\in S).
+\end{equation}
+\item If \(A>C\), require also \(\alpha(x)+\lambda_S(x,u)\le d\)
+whenever \(x\in S\) has \(\alpha(x)>0\).
+\end{itemize}
+The last condition lets us use the rooted estimate at full degree
+if some original charge is large. Initially \(S=W,\ u=r,\ P=s\)
+satisfy all the conditions.
+
+There is an outside parent by strength of \(W\) if \(S\ne W\),
+and by the arcs from \(s\) otherwise. Trim \(P\) to its last
+vertex sending into \(S\) and keep the notation \(P,p_m\).
+Its score \(M=A+m-1\) is at most \(d-1\) by \eqref{de:prefix}.
+Every vertex of \(S\) has at least \(d-A-(m-1)=d-M\)
+parents there, since only \(m-1\) vertices of \(P\) belong to
+\(W\). In particular \(|S|\ge2\).
+
+\begin{lemma}\label{de:max}
+The only child of \(p_m\) in \(S\) is \(u\).
+Every other vertex of \(S\) has at least \(d-M+1\) parents in \(S\).
+Moreover \(A\le C\) and \(M\le3C-1=o(d)\).
+\end{lemma}
+\begin{proof}
+Suppose \(p_m\to x\) for some \(x\in S-\{u\}\). Append \(x\)
+to \(P\) and take a source component \(S'\) of the ancestors
+of \(u\) in \(S-x\). All outside parents of \(S'\) lie on the
+extended path. By last departure choose a path in \(S-x\)
+from some \(u'\in S'\) to \(u\) meeting \(S'\) only at \(u'\).
+This may be the singleton \(u\).
+
+To test a prefix followed by a path in \(S'\) to \(u'\),
+append this departure. It misses the prefix and all of the
+path in \(S'\) except its end. If the prefix used \(x\), entry
+into \(S\) was at \(x\). Otherwise entry was directly into
+\(S'\). Either way \eqref{de:prefix} for \(S\) bounds the
+score by \(d\). Appending the same departure preserves the
+additional condition when \(A>C\). This contradicts minimality.
+
+Thus \(p_m\) sends only to \(u\) in \(S\). When \(m\ge2\),
+every other vertex loses at most \(m-2\) parents from \(W\).
+When \(m=1\), every other vertex has charge at most \(A-1\)
+because \(p_m=s\). Both give the extra parent asserted.
+
+To bound \(M\), take \(t=d\) if \(A>C\), and \(t=d-C\)
+otherwise. If \(x\in S\) has an outside parent, take the last
+one \(p_i\) on \(P\). At most \(i-1\) parents in \(W\) were
+lost, so \eqref{de:prefix} gives
+\[
+           d^-_S(x)\ge d-A-i+1\ge\lambda_S(x,u).
+\]
+With no outside parent we have \(d^-_S(x)\ge d-\alpha(x)\).
+This is at least \(t\) unless \(A>C\) and \(\alpha(x)>0\),
+in which case the additional condition gives at least
+\(\lambda_S(x,u)\). Lemma~\ref{lem:constant} now applies.
+For the upper bound follow \(P\), take \(p_m\to u\) and
+continue along any path from \(u\) in \(S\). We obtain
+\[
+                     2t-C\le H_S(u)\le 2d-1-M .
+\]
+If \(A>C\) this gives \(A\le M\le C-1\), a contradiction.
+Thus \(A\le C\) and \(M\le3C-1\).
+\end{proof}
+
+\subsection{A region with one outside parent}\label{sec:access}
+
+Every vertex other than \(u\) has the extra parent in
+Lemma~\ref{de:max}. We choose a region avoiding \(u\) in which
+each vertex loses at most one parent, while retaining two ways
+to enter.
+
+\begin{lemma}\label{de:access}
+There exist a nonempty strong induced subgraph \(J\) of \(S-u\)
+and a vertex \(y\in S-J\) such that only \(y\) sends into \(J\)
+from the rest of \(S\). Every path in \(S\) from \(u\) to \(y\)
+misses \(J\). After any single deletion in \(J\), the vertex \(y\)
+reaches every survivor in the graph on \(y\) and the survivors.
+\end{lemma}
+\begin{proof}
+Choose an inclusion-minimal nonempty \(J\subseteq S-u\)
+with at most one outside parent in \(S\). All of \(S-u\)
+qualifies. Strength gives exactly one such parent \(y\), and
+a source component of \(J\) inherits the condition, so \(J\)
+is strong. A first entry on a path from \(u\) to \(y\) would
+require an earlier visit to \(y\). After deleting \(z\in J\),
+the set of vertices in \(J-z\) unreached from \(y\) within
+\(\{y\}\cup (J-z)\) has no possible outside parent in \(S\)
+except \(z\). Minimality makes this set empty.
+\end{proof}
+
+Put \(k=d-1\). Every path starting at \(y\) and continuing
+in \(J\) has order at most \(2d-1-M\), since we may prepend
+an approach from \(u\) and use the bound on \(H_S(u)\).
+This includes \(y=u\). We can reach any cycle of \(J\) from
+\(y\) and traverse all of it from first contact. On the other
+hand each vertex of \(J\) loses at most \(y\) from its
+\(d-M+1\) or more parents in \(S\). Thus
+\begin{equation}\label{de:ceiling}
+             \delta^-(J)\ge k-M+1,\qquad
+             \operatorname{circ}(J)\le 2d-2-M=2k-M .
+\end{equation}
+
+Let \(D\) be the reversal of \(J\). To find the two roots for
+Proposition~\ref{pk:packing}, fix last departures from \(J\)
+to \(u\) in \(S\) and to \(r\) in \(W\), using the singleton
+\(r\) if \(r\in J\). Take their initial vertices as roots in \(D\).
+Indeed, if \(x\) has fewer than \(k\) parents in \(J\), it has
+fewer than \(d\) in \(S\). If it receives from \(P\), every
+path from \(x\) to \(u\) in \(S\) has order at most \(d\)
+by \eqref{de:prefix}. Otherwise it lost no parents from \(W\)
+to \(S\), so \(\alpha(x)>0\) and every path from \(x\) to \(r\)
+in \(W\) has order at most \(d\). In each case a path in \(J\)
+from \(x\) to the corresponding root extends by the chosen
+departure. Reversing gives the required bound \(d=k+1\).
+
+Fix a child of \(y\) in \(J\). Every path to this vertex in \(D\)
+has order at most \(2d-2-M\), by reversing and prepending \(y\).
+Proposition~\ref{gr:groups} now gives \(K\) on a subsequence.
+The remaining work is in the original direction \(J\).
+In particular the pair arcs are now \(a_i\to b_i\), and the long
+path within a pair goes from \(b_i\) to \(a_i\).
+
+\subsection{Two entrances and exterior cycles}\label{sec:entrances}
+
+\begin{lemma}\label{de:entrances}
+After discarding at most one group from \(K\), there are two paths
+\(B,Q\) from \(y\) through \(J\), meeting only at \(y\), whose first
+contacts with \(K\) are their last vertices \(h,g\) in distinct groups.
+\end{lemma}
+\begin{proof}
+In \(S[\{y\}\cup V(J)]\), stop paths on entering \(K\) by
+replacing all outgoing arcs of its
+vertices by arcs to a new terminal for their respective group.
+Apply directed vertex Menger from \(y\) to a common sink attached
+after the terminals. If there are no two internally disjoint paths,
+one internal vertex separates \(y\) from the sink. It cannot be an
+original vertex by Lemma~\ref{de:access}, since we can still reach
+a surviving vertex of \(K\) and stop at first contact. Thus all first
+contacts lie in one group. It cannot be a singleton for the same reason.
+
+For this pair there is a first contact at \(b_i\) avoiding \(a_i\),
+by deleting \(a_i\) in the access property. Discard the pair from
+\(K\), leaving both vertices in \(J\). In \(J\) the vertex \(b_i\)
+sends to vertices in linearly many other groups. Thus there are now
+first contacts in distinct groups. Neither kind of one-vertex
+separator is possible, proving the assertion.
+\end{proof}
+
+Keep the resulting \(K\) and write
+\[
+                 f=|K|-2,\qquad L=2d-f=o(d).
+\]
+Here \(L\ge0\) by \eqref{de:ceiling} and the spanning cycle in \(J[K]\).
+Every path from \(y\) to first contact with \(K\) uses at most \(L\)
+vertices before the contact, counting \(y\). Indeed it can continue
+through at least \(f\) vertices in \(K\). Let \(X\) consist of
+the internal vertices of \(B\) and \(Q\). Thus \(X\subseteq J-K\)
+and \(|X|\le2L=o(k)\).
+
+\begin{lemma}\label{de:exterior}
+Every cycle in \(J-(K\cup X)\) has order at most \(L\).
+\end{lemma}
+\begin{proof}
+Suppose \(T\) is a longer cycle there. It misses both entrances.
+We will show that a path from \(K\) to \(T\) must meet an entrance.
+We use that entrance to reach \(K\) again and the other to extend
+\(P\) through all outside parents of a smaller region.
+
+\medskip
+\noindent\emph{The last meeting with an entrance.}
+By strength of \(J\), take a path from some \(q\in K\) to \(T\)
+internally outside both sets. It must meet the interior of
+\(B\) or \(Q\). Otherwise follow the entrance ending outside
+the group of \(q\), cross \(K\) to \(q\) on at least \(f\) vertices,
+then reach and traverse \(T\). These portions meet only at their
+joins and give a path from \(y\) on more than \(f+L=2d\) vertices.
+Let \(z\) be the last such meeting on the path from \(q\) to \(T\).
+Interchange the names of the entrances and their ends if
+necessary so that \(z\) lies on \(Q\).
+
+In \(J-(K\cup V(B))\) take a source component \(S'\) of the
+ancestors of \(z\). It reaches \(T\) in this graph by following
+a path to \(z\) and the suffix from the last meeting, erasing
+any repetitions. We now have two uses for \(z\), shown in
+Figure~\ref{fig:entrances}. The route to \(T\) will restrict
+the parents of \(S'\). The route to \(g\) will supply a new target.
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,font=\small]
+\draw[ink,rounded corners] (7.55,-.3) rectangle (9.1,1.79);
+\node[ink] at (8.68,.74) {\(K\)};
+\draw[ink,thick,->] (0,.74)--(1.7,1.47)--(7.96,1.47)
+  node[midway,above] {\(B\)};
+\draw[ink,thick,->] (0,.74)--(1.7,0)--(4.2,0)
+  node[midway,above] {\(Q\)};
+\draw[ink,thick,->] (4.2,0)--(7.96,0);
+\draw[ink,->] (4.2,0)--(6.7,-.94) node[right] {\(T\)};
+\draw[ink,->,dashed] (1.7,-.94) node[left] {\(S'\)} --(4.2,0);
+\foreach \x/\y in {0/.74,4.2/0,7.96/1.47,7.96/0}{
+  \fill[ink] (\x,\y) circle (1.5pt);
+}
+\node[left] at (0,.74) {\(y\)};
+\node[above] at (4.2,0) {\(z\)};
+\node[right] at (7.96,1.47) {\(h\)};
+\node[right] at (7.96,0) {\(g\)};
+\end{tikzpicture}
+
+\refstepcounter{figure}\label{fig:entrances}
+\small\textbf{Figure~\thefigure.}
+From \(z\) we can follow \(Q\) to \(g\) or leave both entrances
+for \(T\). The dashed arrow means reachability, possibly with
+\(z\in S'\). It need not give a path disjoint from the other routes.
+\end{minipage}
+\end{center}
+
+Extend \(B\) by the arc \(a_i\to b_i\) if
+\(h=a_i\), and leave it unchanged otherwise. Call the result
+\(B^*\).
+
+Every outside parent of \(S'\) in \(S\) lies on \(B^*\).
+Indeed only \(B\) and \(K\) are possible, by the source choice
+and since \(y\in B\) is the only outside parent of \(J\) in \(S\).
+If a vertex of \(K-B^*\) sends into \(S'\), follow \(B\) and continue
+from \(h\) to the sender on at least \(f\) vertices of \(K\).
+This works even for a sender \(a_i\) when \(h=b_i\), by the
+long path within the pair. Enter \(S'\), reach \(T\) off \(B\)
+and \(K\), and traverse it from first contact. This again makes
+a path from \(y\) too long.
+
+\medskip
+\noindent\emph{Extending the path of parents.}
+The region \(S'\) also reaches \(g\) off \(B\) with no earlier
+vertex of \(K\), by going to \(z\) and following \(Q\), again
+erasing repetitions. Take the last departure from \(S'\) on
+such a path, starting at \(u'\in S'\). Use \(u'\) as target and
+take as new path
+\[
+                        P'=P\,(u\leadsto y)\,B^* .
+\]
+Here we enter \(S\) by \(p_m\to u\), follow any path in \(S\)
+from \(u\) to \(y\), and use \(y\) just once. The middle part
+misses \(J\), while \(B^*\) after \(y\) lies in \(J\).
+Thus \(P'\) is simple, misses \(S'\) and contains all its
+outside parents, including those outside \(S\). The portion
+before \(h\) has score at most \(2d-1-f\), since we could
+continue through \(f\) vertices of \(K\) starting at \(h\).
+Adding at most two vertices gives \(P'\) score at most \(L+1\).
+
+To verify \eqref{de:prefix}, follow any prefix of \(P'\) and
+then a path \(I\) in \(S'\) to \(u'\). Extend \(I\) to \(g\)
+by the chosen departure.
+\begin{itemize}
+\item If the prefix ends before \(h\), it misses the departure,
+which lies in \(J\) off \(B\). Continue from \(g\) through \(f\)
+vertices of \(K\). These avoid both the prefix and \(I\).
+The tested score is at most \(2d-1-f<d\).
+\item Otherwise the last vertex of the prefix belongs to the group
+of \(h\). Continue from \(g\) to this vertex through at least \(f\)
+vertices of \(K\), possible since the groups differ. Its arc to
+the first vertex of \(I\) closes a cycle using \(I\), the departure
+and the path in \(K\). These meet only at the joins, so
+\eqref{de:ceiling} gives \(|I|\le 2d-f=L\). The tested score
+is at most \(2L+1<d\).
+\end{itemize}
+Since \(A\le C\), no further test is required. We have contradicted
+minimality of \(S\), as \(S'\subseteq J\subseteq S-u\).
+\end{proof}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:main}]
+Reverse \(J\) again. Cycle orders are unchanged, so
+Lemma~\ref{de:exterior} gives the required bound \(L=o(k)\)
+outside \(K\cup X\) in Proposition~\ref{pk:packing}.
+The two roots were obtained by last departures, and
+\(\delta^+(D)\ge k-M+1\) with \(M=o(k)\). The proposition gives a cycle
+on at least \(2k-M+1\) vertices. Its reversal contradicts
+\eqref{de:ceiling}. There can be no unbounded sequence of failing
+degrees.
+\end{proof}

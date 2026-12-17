@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Please cite the research draft using the preferred citation below."
+title: "Long directed cycles in oriented graphs of large minimum semidegree"
+authors:
+  - given-names: Frederic
+    family-names: Folz
+    affiliation: Altifina Discovery Lab
+repository-code: "https://github.com/Altifina-Dev/jackson-long-cycles"
+preferred-citation:
+  type: unpublished
+  title: "Long directed cycles in oriented graphs of large minimum semidegree"
+  authors:
+    - given-names: Frederic
+      family-names: Folz
+  year: 2026
+  month: 12
+  url: "https://github.com/Altifina-Dev/jackson-long-cycles/blob/main/manuscript/jackson.pdf"

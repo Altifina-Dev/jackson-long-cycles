@@ -1,0 +1,311 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[a4paper,textwidth=148mm,textheight=236mm,headheight=15pt,
+            headsep=17pt,footskip=27pt,centering]{geometry}
+\usepackage{xcolor,tikz}
+\definecolor{ink}{RGB}{26,55,78}
+\definecolor{link}{RGB}{19,74,108}
+\usepackage[unicode,colorlinks=true,linkcolor=link,citecolor=link,
+            urlcolor=link,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdfauthor={Frederic Folz},
+ pdftitle={Long directed cycles in oriented graphs of large minimum semidegree},
+ pdfsubject={Jackson's conjecture for all sufficiently large degrees}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\setcounter{tocdepth}{2}
+\setcounter{secnumdepth}{2}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{0pt plus .6pt}
+\linespread{1.055}
+\widowpenalty=7500
+\clubpenalty=7500
+\displaywidowpenalty=5000
+\raggedbottom
+\makeatletter
+\def\ps@paper{\let\@mkboth\@gobbletwo
+ \def\@oddhead{\small\sffamily\color{ink}%
+  \strut\rightmark\hfil\thepage}%
+ \let\@evenhead\@oddhead
+ \def\@oddfoot{}\let\@evenfoot\@oddfoot
+ \def\sectionmark##1{\markright{\thesection\quad ##1}}%
+ \def\subsectionmark##1{}}
+\makeatother
+\title{\color{ink}\bfseries Long directed cycles in oriented graphs\\
+of large minimum semidegree}
+\author{Frederic Folz\\[0.3em]
+\small Altifina Discovery Lab\\
+\small 66802 \"Uberherrn, Germany\\
+\small\href{mailto:research@altifina.com}{research@altifina.com}
+\quad\textbar\quad
+\href{https://altifina.com/research}{altifina.com/research}}
+\date{\small 17 December 2026 \quad\textbar\quad Research draft}
+\begin{document}
+\pagestyle{paper}
+\maketitle
+
+\begin{abstract}
+We prove that, for every sufficiently large integer \(d\), a strongly
+connected oriented graph in which every vertex has at least \(d\)
+inneighbours and \(d\) outneighbours contains a directed cycle on
+at least \(2d+1\) vertices. The bound is sharp. The order of the
+graph is unrestricted. We convert a failure into an upper bound
+on paths starting at one vertex, keeping track of lost neighbours.
+One path contains all the outside parents of a chosen region.
+Its last vertex sends to just one vertex there. Removing that
+vertex saves a unit of degree everywhere else. An approximate
+path estimate then gives a set of about \(2d\) vertices. We use
+the saved unit to extend a family of disjoint paths on this set
+and join them into a cycle contradicting the bound in that region.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+An \emph{oriented graph} is an orientation of a finite simple graph.
+Its minimum semidegree is the smaller of its minimum indegree and
+minimum outdegree. A nonempty graph is \emph{strong} if every vertex reaches
+every other vertex by a directed path. We prove the large-degree
+case of a conjecture of Jackson~\cite{Jackson81}, recorded also by
+Bang-Jensen and Gutin~\cite[Conjecture~6.5.7]{BJG}.
+
+\begin{theorem}\label{thm:main}
+There is an integer \(d_0\) such that, for every integer \(d\ge d_0\),
+every strong oriented graph of minimum semidegree at least \(d\)
+contains a directed cycle on at least \(2d+1\) vertices.
+\end{theorem}
+
+For sharpness, arrange \(2d+1\) vertices around a circle, sending
+each vertex to its next \(d\) successors. This regular tournament
+has both degrees \(d\). One may identify a single vertex across
+arbitrarily many copies. The graph stays strong and every simple
+cycle lies in one copy. Thus even a graph of very large order
+relative to \(d\) need contain no longer cycle.
+
+Jackson's path theorem~\cite[Theorem~3]{Jackson80} gives a directed
+path on \(2d+1\) vertices under the two degree assumptions alone.
+The example above illustrates the difficulty with closing a long
+path. A path can visit two copies and cover \(4d+1\) vertices, yet
+a cycle cannot pass twice through the common vertex.
+
+In a different direction, Lo, Patel and Y{\i}ld{\i}z~\cite[Theorem~1.3]{LPY}
+partition a \(d\)-regular oriented graph of order \(n\) into at most
+\(n/(2d+1)\) cycles when \(d\ge\varepsilon n\) and \(n\) is sufficiently
+large for fixed \(\varepsilon>0\). Averaging gives the desired cycle in
+that range. Theorem~\ref{thm:main} allows arbitrary variation in the
+degrees and no bound on \(n/d\). The proof gives no numerical value
+for \(d_0\) and leaves the assertion for all positive \(d\) unresolved.
+
+\subsection{How the exact bound arises}
+
+The proof starts by deleting vertices. A missing inneighbour will
+cost one unit at the beginning of a path, and a missing outneighbour
+one unit at its end. These costs can be carried through further
+deletions because a path in the remaining graph can often be extended
+back into the deleted part. The obstruction is that the two extensions
+may overlap. Section~\ref{sec:target} resolves this by putting the deleted
+path and its two end charges on a circle. A gap on that circle
+records exactly how much of the path we can use. Analysing equality
+gives an upper bound on \emph{all} paths from a vertex of largest
+charge.
+
+From this point on we keep the graph and its charges fixed.
+We choose a region whose outside parents all lie on one
+path. Each time the path enters the region we can use its prefix
+to pay for the missing parents of the entry vertex. If the last
+sender on the path has a choice of two entries, we can extend the
+path through one of them and shrink the region. At the minimum
+there is just one last entry. Only there can we have to pay the
+full cost \(M\) of the path.
+
+An estimate for paths from this entry gives \(M=o(d)\).
+The key to the exact bound is to remove the entry itself.
+Reverse the arcs in a suitable part of what remains.
+With \(k=d-1\) we now have
+\[
+  \text{minimum outdegree at least } k-M+1,\qquad
+  \text{cycle order at most }2k-M .
+\]
+The degree bound gains one unit because every surviving vertex
+has cost at most \(M-1\). We also retain a restriction on where the
+losses can occur. For each vertex of outdegree below \(k\), all
+paths to it from one of two specified vertices are short. Which
+of the two works may depend on the vertex.
+
+To find a cycle, Section~\ref{gr:section} keeps two paths, one
+entering a strong region and one leaving it. They may intersect,
+since we use their lengths separately. Inside the region we
+follow a long path. If its successors have too few links,
+we can leave the path for a smaller region. This lengthens
+the entering path. If many arcs lead back to the part just
+traversed, we can use one of them to lengthen the leaving path
+as well. The gains pay for the lost arcs. A smallest region
+therefore supplies the links we need. They let us traverse almost
+all of a set of about \(2k\) vertices between many prescribed ends.
+
+In Section~\ref{sec:entrances} we find two approaches to this
+set meeting only at their start. Every cycle avoiding the set
+and both approaches must be short. Otherwise we could lengthen
+the path of outside parents along one approach and use the other
+to certify the required bound on paths in a smaller region.
+
+Finally, Section~\ref{pk:section} starts with the vertices grouped
+into singletons and adjacent pairs. Varying the ends of disjoint
+paths makes room for one more vertex at a time. If growth stops,
+the possible ends must send all their arcs into a common set.
+Orientation limits the number of arcs inside the overlap of these
+two sets. The two specified vertices limit how many degrees in the
+overlap can fall short. Together the bounds force the paths to
+cover at least \(2k-M+1\) vertices. To join them we may need to
+extend a few paths outside the set. At the end of such an extension
+each arc back along it closes a short cycle. Thus most arcs lead
+back into the set, where we can complete the joins. The guaranteed
+cycle order exceeds the upper bound by one.
+
+Section~\ref{sec:descent} gives the entire deduction from the
+four inputs before their proofs. Sections~\ref{sec:target}
+and~\ref{gr:section} can then be read independently. The cycle
+search in Section~\ref{gr:section} also gives the uniform degree
+case of the rooted estimate. Section~\ref{sec:rooted} proves the
+version with varying degrees. No result about cycles at smaller
+degrees is assumed.
+
+\subsection{Conventions and tools}
+
+Throughout, a graph is a finite oriented graph, except for auxiliary
+graphs used to record choices or joins and a minimum in
+Section~\ref{sec:rooted} where we allow opposite arcs at one
+specified vertex. The graph in every main statement is oriented.
+All paths and cycles are directed and simple. Their \emph{order}
+counts vertices. A single vertex is a path. We write \(|P|\) for
+the order of \(P\), identifying a path or a subgraph with its
+vertex set in set operations. A path from a set starts at one of
+its vertices. Write \(\operatorname{circ}(G)\) for the largest
+cycle order, or zero in an acyclic graph. In a strong graph \(G\),
+\(\lambda_G(x,r)\) is the largest order of a path from \(x\) to \(r\),
+and \(H_G(r)\) the largest order of a path starting at \(r\).
+In particular \(\lambda_G(r,r)=1\).
+
+For an arc \(x\to y\), we say \(x\) sends to \(y\), \(x\) is a
+parent of \(y\), and \(y\) is a child of \(x\). A vertex
+\emph{misses} a vertex or set if it sends no arc to it. An arc
+in the reverse direction is allowed. A path misses a set if
+they have no vertex in common. Write \(N^-,N^+\)
+for the sets of parents and children, \(d^-,d^+\) for their sizes,
+and \(\delta^-,\delta^+\) for the corresponding minima.
+A source or sink of a graph means a strong component with no
+incoming or no outgoing arc, respectively, across its boundary.
+Ancestors of a set are the vertices that can reach it, including
+the set itself. They have no outside parents. We frequently pass
+to a source among the ancestors of a specified vertex. It is a
+source of the whole graph and has a path to the specified vertex.
+A last departure from a set on such a path leaves a suffix whose
+only vertex in the set is its first one.
+
+We use the directed vertex form of Menger's theorem. For vertex
+sets \(A,B\), the maximum number of vertex-disjoint paths from
+\(A\) to \(B\) equals the minimum size of a vertex set meeting
+every such path. Endpoints may be deleted, and each common vertex
+gives a singleton path. Between distinct nonadjacent terminals we
+use internally disjoint paths and cuts excluding the terminals.
+
+The degree parameters \(d,k,t,D\) are integers when used as degree
+thresholds. We work along sequences when the degree tends to infinity.
+An estimate \(o(k)\) on a family of objects in a given graph
+is uniform over that family. We may pass to subsequences in a
+contradiction argument. The choices of constants in the cycle
+search are made for fixed error tolerance before the degree is
+taken large.
+
+Each later section has its own local notation. In particular \(D\)
+in Section~\ref{sec:rooted} is an integer degree bound. That section
+concerns a single root and can be read using only the path estimate
+at the start of Section~\ref{gr:section}.
+
+\paragraph{Changing direction.}
+Section~\ref{sec:descent} moves between a region \(J\) and its
+reversal \(D\). A restriction on the last vertex of a path in one
+becomes a restriction on the first in the other. The table on the
+next page gives the correspondences for the set \(K\) we find
+on a cycle and its paired groups \(b_i\to a_i\) in \(D\).
+\clearpage
+\markright{Reading guide}
+\begin{center}
+\small
+\begin{tabular}{@{}p{.46\linewidth}p{.46\linewidth}@{}}
+\toprule
+Region \(J\) in the original direction & Reversed graph \(D\)\\
+\midrule
+Paths to a target from a vertex with few parents
+  & Paths from a root to a vertex with few children\\[3pt]
+Two approaches to \(K\) meet every long cycle outside \(K\)
+  & Excluding their vertices leaves only short cycles outside \(K\)\\[3pt]
+An arc \(a_i\to b_i\), with a long path from \(b_i\) to \(a_i\)
+  & A pair \(b_i\to a_i\), with a long path from \(a_i\) to \(b_i\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\tableofcontents
+\clearpage
+\input{descent}
+\input{target}
+\clearpage
+\input{groups}
+\input{rooted}
+\input{exits}
+\clearpage
+\input{packing}
+
+\bigskip
+\section*{Research context}
+\markright{Research context and references}
+This paper is an outcome of research at Altifina Discovery Lab.
+Its framework coordinates AI agents in a shared research workspace,
+where they develop proofs, prepare exposition, run computational
+tests and conduct separate internal reviews under human guidance.
+OpenAI's GPT-6 was used for simplification, drafting and internal
+checking of this version. The model versions used in the earlier
+discovery work are not fully documented. The argument has not yet
+been reviewed by an independent human specialist.
+
+\begin{thebibliography}{9}
+\bibitem{BJG}
+J.~Bang-Jensen and G.~Z. Gutin,
+\emph{Digraphs: Theory, Algorithms and Applications},
+second edition, Springer, London, 2009.
+\href{https://doi.org/10.1007/978-1-84800-998-1}{doi:10.1007/978-1-84800-998-1}.
+
+\bibitem{CF}
+Y.~Cheng and F.~Folz, A proof of Thomass\'e's conjecture on long
+directed paths, preprint, 2026.
+\href{https://arxiv.org/abs/2612.21328v1}{arXiv:2612.21328v1}.
+
+\bibitem{Jackson80}
+B.~Jackson, Paths and cycles in oriented graphs,
+\emph{Annals of Discrete Mathematics} \textbf{8} (1980), 275--277.
+\href{https://doi.org/10.1016/S0167-5060(08)70888-4}{doi:10.1016/S0167-5060(08)70888-4}.
+
+\bibitem{Jackson81}
+B.~Jackson, Long paths and cycles in oriented graphs,
+\emph{Journal of Graph Theory} \textbf{5} (1981), 145--157.
+\href{https://doi.org/10.1002/jgt.3190050204}{doi:10.1002/jgt.3190050204}.
+
+\bibitem{LPY}
+A.~Lo, V.~Patel and M.~A. Y{\i}ld{\i}z,
+Cycle partitions in dense regular digraphs and oriented graphs,
+\emph{Forum of Mathematics, Sigma} \textbf{13} (2025), e79.
+\href{https://doi.org/10.1017/fms.2025.28}{doi:10.1017/fms.2025.28}.
+
+\bibitem{RXY}
+X.~Ren, Y.~Xue and A.~Yang, An asymptotic form of Thomass\'e's
+directed path conjecture, preprint, 2026.
+\href{https://arxiv.org/abs/2611.29486v1}{arXiv:2611.29486v1}.
+\end{thebibliography}
+\end{document}

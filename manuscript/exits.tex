@@ -1,0 +1,374 @@
+\subsection{One path through the exits of a source}\label{rt:onepath}
+
+Recall that \(y,z\) are the parents of \(x\), and
+\(c=d(z)\ge4\) is the smallest indegree in \(F\).
+Take any source \(B\) of \(F-y\), and put \(K=F-(B\cup\{y\})\).
+An \emph{exit} is a vertex of \(B\) sending into \(F-B\).
+There is at least one, since \(F\) is strong. Every vertex of
+\(K\) reaches \(y\) without entering \(B\), since there is no
+arc from \(K\) to \(B\). Thus every exit can leave \(B\)
+and continue to \(y,x,r\), visiting no further vertex of \(B\).
+
+We want a path in \(B\) through all its exits. Its prefixes
+will allow us to count parents in \(B\) of any vertex outside.
+We also need a long path from \(r\) to each exit sending into
+\(K\). Continuing such a path into \(K\) will limit the orders
+of cycles there. We obtain both paths by the same deletion.
+
+\paragraph{Restoring the last sender.}
+Write \(a(v)=\mathbf1_{r\to v}\). We first spell out how to
+use \eqref{rt:restore} when several possible parents lie on
+one path. Let \(J\subseteq F\) be strong, \(w\in J\), and
+\(h(v)\) the largest order from \(v\) to \(w\) in \(J\).
+Let \(A\) list at most three vertices in order on a path
+from \(r\) missing \(J\). The index \(i\) of a vertex counts
+the earlier entries. Thus if it is the last sender, restoring
+it alone costs at most \(i\) parents.
+Fix \(\delta\in\{0,1\}\). Suppose the vertex of index \(i\)
+has at least \(2(\delta+i)\) vertices before it on this path.
+It is then impossible to have both
+\begin{equation}\label{rt:list}
+\begin{aligned}
+ d^-_J(v)+|N^-(v)\cap A|
+     &\ge\min\{D-\delta a(v),h(v)+3\} \qquad(v\in J),\\
+ d^-_J(w)&\ge2 .
+\end{aligned}
+\end{equation}
+
+Indeed, if the last listed sender into \(J\) has index \(i\),
+restore it alone at \(D-\delta-i\). Losing at most \(i\le2\)
+earlier parents leaves at least \(\min\{D-\delta-i,h(v)+1\}\)
+at each \(v\ne w\), as required in
+\eqref{rt:restore}. If no listed vertex sends into \(J\), restore
+\(r\) at \(D\) if it sends into \(J\), recovering any missing
+unit at its children. Otherwise \(a=0\) throughout \(J\).
+Restore the predecessor at first contact on any path from \(r\)
+into \(J\), again at \(D\).
+
+\paragraph{Locating the source.}
+For any exit \(q\), let \(l_B(v)\) be the largest order from
+\(v\) to \(q\) in \(B\). The only possible exterior parents
+are \(r,x,y\). Continuing through \(y,x,r\) and using the full
+degree of each child of \(r\) gives
+\begin{equation}\label{rt:B}
+ d^-_B(v)+|N^-(v)\cap\{y,x\}|
+       \ge\min\{D-a(v),l_B(v)+3\}\qquad(v\in B).
+\end{equation}
+In particular \(q\) has at least two internal parents.
+
+Fix a cycle \(C_0\) in \(R=N^+(r)\). We claim it meets \(B\).
+Otherwise take a shortest path in \(F\) from \(C_0\) to \(y\),
+possibly a singleton. It misses \(B\) since \(B\) is a source
+in \(F-y\). Open the cycle to end at the start of this path,
+prepend \(r\) and append \(x\). At least three vertices precede
+\(y\), and at least four precede \(x\). Thus \eqref{rt:B}
+gives the forbidden \eqref{rt:list} with \(J=B\), \(w=q\),
+\(A=(y,x)\) and \(\delta=1\).
+
+If \(y\notin C_0\), the entire cycle therefore lies in \(B\).
+If \(y\in C_0\), its successor lies in \(B\), since only \(y\)
+can enter \(B\) in \(F\). This holds for every source of \(F-y\),
+so \(B\) is unique and reaches every vertex of \(K\) in \(F-y\).
+
+\paragraph{Choosing the path.}
+Choose \(e\in B\) with \(d(e)=b=\min_{v\in B}d(v)\).
+The internal degree bound and the three possible exterior parents
+give \(b\le D-17\), so \(\lambda(e)=b\) by \eqref{rt:exact}.
+Choose a path \(W\) in \(B\) starting at \(e\) as follows.
+If \(y\notin C_0\), go to first contact with \(C_0\) and
+traverse the cycle. If \(y\in C_0\), visit whichever of the two
+positions immediately before \(y\) on the cycle belong to \(B\).
+For two such positions reach the earlier and append the other
+if absent. For just one, reach it in \(B\). For none, take
+\(W\) to be the singleton \(e\).
+
+\begin{lemma}\label{rt:entry}
+With \(B,K,W\) as above, the following hold.
+\begin{enumerate}
+\item Every exit of \(B\) lies on \(W\).
+\item For every \(q\in B\) sending into \(K\), some path
+from \(r\) to \(q\) otherwise in \(B\) has order at least \(D-1\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Suppose an exit \(q\) is missing from \(W\). In this case
+delete \(W\) and put \(\delta=1\). Alternatively, suppose
+the second assertion fails at \(q\). In this case delete
+nothing and put \(\delta=0\). Then
+\(l_B(v)\le D-3\) for every \(v\in R\cap B\), since we could
+prepend \(r\) to any longer path.
+
+Our aim is to apply \eqref{rt:list}, usually with the list
+\((q,y,x)\). Deleting \(W\) will give us
+a longer approach, enough to allow one missing parent at each
+child of \(r\). Without this extra length we shall use the
+bound on \(l_B\) instead.
+
+\paragraph{What remains after the deletion.}
+For \(\delta=1\), take the ancestors of \(q\) in \(B-W\),
+including \(q\), to form \(H\). For \(\delta=0\), take \(H=B\).
+Write \(l(v)\) for the largest order to \(q\) in \(H\). We have
+\begin{equation}\label{rt:allow}
+ m(v)=d^-_H(v)+|N^-(v)\cap\{y,x\}|
+       \ge\min\{D-a(v),l(v)+3\}\qquad(v\in H).
+\end{equation}
+Indeed, only parents on a deleted path can be lost, by closure
+under parents. With no loss use \eqref{rt:B}. Otherwise let
+\(i\) be the last position on \(W\) sending to \(v\), counting
+from one. Take the prefix through \(i\), a longest path from
+\(v\) to \(q\) in \(H\), and the continuation through \(y,x,r\).
+These three parts are disjoint, giving
+\begin{equation}\label{rt:prefix}
+                         i+l(v)+3\le\lambda(e)=b .
+\end{equation}
+Every child of \(r\) has degree \(D>b\), so \(d(v)\ge b+a(v)\).
+At most \(i\) parents lie on \(W\), giving \(m(v)\ge b-i\)
+as required.
+
+If \(\delta=1\) and \(y\in C_0\), the two positions before
+\(y\) on \(C_0\) lie outside \(H\). Follow them from \(r\) and
+append \(y,x\). This gives three positions before \(y\) and four
+before \(x\). Take a source \(J\) of \(H\), with a path in \(H\)
+from \(w\in J\) to \(q\) meeting \(J\) only in \(w\), allowing
+\(w=q\). No parent in \(H\) of a vertex of \(J\) lies outside
+\(J\). Thus \eqref{rt:allow} gives \eqref{rt:list} with \(A=(y,x)\),
+since every internal path to \(w\) continues to \(q\) and at
+least two parents of \(w\) lie in \(J\). This is impossible.
+
+In the remaining cases we reach \(H\) from \(r\) at a first
+contact \(t\) satisfying \(l(t)\le D-3\).
+For \(\delta=0\), \(H=B\) and any \(t\in R\cap B\) works.
+For \(\delta=1\), open \(C_0\subseteq W\) to a shortest
+connection to \(H\) in \(B\), prepending \(r\). At least four
+vertices precede \(t\). Its predecessor belongs to \(W\)
+by closure under parents in \(B-W\), so \eqref{rt:prefix}
+gives the bound on \(l(t)\).
+
+\paragraph{Choosing a path to the exit.}
+Continue from \(t\) to \(q\) in \(H\), writing \(P\) for
+the portion before \(q\). We want to delete \(P\), keeping
+a parent of \(q\) and controlling the losses at every surviving
+ancestor. Take the step to \(q\) as soon as possible. Otherwise,
+among the children that still reach \(q\) after deleting the
+prefix already used, choose one minimizing its longest remaining
+path order to \(q\). Such a child exists by the choice at the
+preceding step, or initially by the definition of \(H\).
+If \(t=q\), take \(P\) empty.
+
+By \eqref{rt:allow}, \(q\) has at least two parents in \(H\).
+At most one lies on \(P\). Take the ancestors of \(q\) in \(H-P\)
+and remove \(q\) itself from this set. A parent survives, so
+we can take a source \(J\) of what remains. Take a path from
+\(w\in J\) to \(q\) in \(H-P\) meeting \(J\) only in \(w\),
+with \(f\ge1\) edges. Write \(h(v)\) for the largest order to
+\(w\) in \(J\). We claim
+\begin{equation}\label{rt:greedy}
+ d^-_J(v)+|N^-(v)\cap\{q,y,x\}|
+      \ge\min\{D-\delta a(v),h(v)+f+2\}\qquad(v\in J).
+\end{equation}
+The left side is \(m(v)\) less the parents on \(P\), by the
+source property and closure under parents. With no loss, use
+\(l(v)\ge h(v)+f\) in \eqref{rt:allow}. When \(\delta=0\)
+and \(a(v)=1\), the bound \(l(v)\le D-3\) gives
+\(h(v)+f+2\le D-1\), so the truncation at \(D-1\) is harmless.
+
+\paragraph{The first and last lost parents.}
+Write \(p_1,p_2,\ldots\) for the vertices of \(P\) in order.
+Suppose \(v\in J\) loses parents on \(P\), the first at position
+\(j\) and the last at \(i\). We have
+\[
+ i+h(v)+f\le l(t)\le D-3,\qquad
+ (i-j)+h(v)+f\le l(v).
+\]
+For the first inequality use the prefix through \(p_i\), then
+\(v\), a longest path to \(w\) in \(J\) and the continuation
+to \(q\). For the second, \(i=j\) is immediate. If \(j<i\),
+the child \(v\) was available when \(p_{j+1}\) was chosen.
+Thus the longest remaining order from \(p_{j+1}\) to \(q\)
+was at most that from \(v\), hence at most \(l(v)\).
+Yet from \(p_{j+1}\) we can follow \(P\) through \(p_i\)
+and then take the same route through \(v\) to \(q\), as in
+Figure~\ref{fig:returns}. This gives the second inequality.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,font=\small]
+\node (first) at (0,0) {\(p_j\)};
+\node (next) at (2.1,0) {\(p_{j+1}\)};
+\node (last) at (6.3,0) {\(p_i\)};
+\node (v) at (5.4,-1.6) {\(v\)};
+\node (q) at (10.4,0) {\(q\)};
+\draw[->] (first) -- (next);
+\draw[->,dashed] (next) -- node[above] {\(i-j\) vertices} (last);
+\draw[->,dashed] (last) -- node[above] {on \(P\), then \(q\)} (q);
+\draw[->] (first) -- (v);
+\draw[->] (last) -- (v);
+\draw[->,dashed] (v) -- node[sloped,below] {\(h(v)+f\) vertices} (q);
+\end{tikzpicture}
+\caption{The choice after the first lost parent, shown for \(j+1<i\).
+Solid arrows are arcs and dashed arrows are paths counting both ends.
+The path starting at \(p_{j+1}\) can turn at \(p_i\) and use the
+return from \(v\) that survives deletion of \(P\).}
+\label{fig:returns}
+\end{figure}
+
+At most \(i-j+1\le i\) parents were lost. Subtracting these
+losses from the two terms in \eqref{rt:allow} gives
+\[
+ D-a(v)-i\ge D-1-i\ge h(v)+f+2,\qquad
+ l(v)+3-(i-j+1)\ge h(v)+f+2 .
+\]
+This proves \eqref{rt:greedy}.
+
+\paragraph{Finishing the deletion.}
+At \(w\), \eqref{rt:greedy} counts at least five parents if
+\(f\ge2\). If \(f=1\), it counts at least four and \(w\to q\)
+excludes a parent at \(q\). Either way at least two parents
+are internal. We can now use \eqref{rt:list} with \(A=(q,y,x)\),
+since \(f+2\ge3\).
+
+Indeed, follow the approach to \(t\), continue through \(P\)
+to \(q\) and leave \(B\) for \(y,x\), taking the step into
+\(K\) first if \(\delta=0\). This is a path missing \(J\),
+even when \(t=q\). For \(\delta=1\) at least \(4,5,6\)
+vertices precede \(q,y,x\) respectively. For \(\delta=0\)
+at least \(1,3,4\) precede them. Both give the required
+\(2(\delta+i)\) positions at each index \(i=0,1,2\), the
+final contradiction.
+\end{proof}
+
+\subsection{Two disjoint paths outside the source}
+
+Return to the path \(W\) in \(B\), starting at \(e\) with
+\(\lambda(e)=b\). We shall locate \(z\) in \(K\) and find
+paths from vertices of degree below \(D\) to \(y\) and \(z\).
+The choice of the path to \(z\) will be free enough to keep
+these paths disjoint.
+
+\paragraph{Counting parents and bounding cycles.}
+For \(t\in K\cup\{y\}\) put \(j(t)=|N^-(t)\cap B|\).
+All these parents are exits, so they lie on \(W\) by
+Lemma~\ref{rt:entry}(1). In particular
+\[
+                            j(y)\le b-3 .
+\]
+Indeed, follow \(W\) through the last such parent and append
+\(y,x,r\). If there is no such parent use \(b\ge c\ge4\).
+
+Every cycle in \(K\) has order less than \(D-10\).
+Approach it from \(B\) in \(F-y\) up to first contact,
+using that \(B\) is the unique source. The last vertex in
+\(B\) sends into \(K\). Lemma~\ref{rt:entry}(2) gives a path
+from \(r\) to this exit of order at least \(D-1\) otherwise
+in \(B\). Continue through \(K\) and traverse the cycle.
+Its order is at most \(H(r)-(D-1)<D-10\) by \eqref{rt:short}.
+
+\paragraph{Where a longest path starts.}
+Put
+\[
+            T=\{t\in K:d(t)<D,\ j(t)\ge2\}.
+\]
+Each member of \(T\) has only short returns to \(r\) and
+offers two ways out of \(B\). Consider a longest path of
+either of the following forms whenever available.
+\begin{enumerate}
+\item The path starts in \(K\) and stays there until its last
+step into \(y\). We may require the path to avoid any one
+specified vertex of \(K\).
+\item The path stays in \(K\) and ends at \(z\), when \(z\in K\).
+\end{enumerate}
+The start \(t\) belongs to \(T\) in both cases. In the first
+case we also have \(d(t)\le b-2\).
+
+Let \(h\) be the order including the terminal vertex. For
+\(h=1\) we must have \(t=z\), with degree \(c<D\). No parent
+lies in \(K\) by maximality and \(r\) misses \(z\). Allowing
+\(x,y\) leaves \(j(z)\ge c-2\ge2\).
+
+For \(h\ge2\) at most \(h-2\) parents of \(t\) lie on the path,
+since its second vertex cannot be a parent. By maximality no
+unused vertex of \(K\) can be a parent except a vertex we were
+required to avoid. In the first case \(y\) is already counted
+among the path vertices. In the second, \(y\) is available
+but there is no forbidden vertex. Allowing also \(x\) gives
+\begin{equation}\label{rt:count}
+                     d(t)\le j(t)+h+a(t).
+\end{equation}
+
+If \(j(t)>0\), follow \(W\) through its last parent of \(t\),
+then the chosen path and \(x,r\). These parts are disjoint,
+so \(j(t)+h+2\le b\), giving \(d(t)<D\).
+If \(j(t)=0\), degree \(D\) would put at least \(D-4\) parents
+on the part of the path in \(K\), since only \(r,x,y\) and a
+possible forbidden vertex are unaccounted for. The last such
+parent would close a cycle in \(K\) of order at least \(D-2\),
+as the first two positions are unavailable. This is impossible.
+Thus \(d(t)<D\) in either case, so \(a(t)=0\). Appending
+\(x,r\) and using \eqref{rt:exact} and \eqref{rt:count} gives
+\[
+                 h+2\le\lambda(t)=d(t)\le j(t)+h .
+\]
+Hence \(j(t)\ge2\), and the bound \(j(t)+h+2\le b\) now
+gives \(d(t)\le b-2\).
+
+It follows that \(b>c\). If \(K\) is nonempty, it has a
+sender to \(y\), so use the first case without any forbidden
+vertex. Otherwise \(c\le d(y)\le j(y)+2\le b-1\).
+Thus \(z\notin B\), so \(z\in K\) and \(b\ge5\).
+
+\paragraph{Prescribing the path to \(z\).}
+Take \emph{any} path \(P\) in \(K\) from a member \(t\) of
+\(T\) to \(z\), possibly a singleton. Choose two of its start's
+parents \(q_1,q_2\) in \(B\). For some \(i\) there is a path
+of order at least \(D+2\) of the following form, with all
+vertices between \(y\) and \(t\) in \(B\).
+\begin{equation}\label{rt:long}
+          y\ \xrightarrow{\ \text{through }B\ }\ q_i
+          \ \longrightarrow\ \underbrace{t\ \cdots\ z}_{P}
+          \ \longrightarrow\ x\ \longrightarrow\ r .
+\end{equation}
+
+To prove this, keep \(B,r,x\), the arcs in \(B\), those from
+\(r\) into \(B\), and \(x\to r\). Give \(x\) precisely the
+parents \(q_1,q_2\) and all the children in \(B\) of either
+\(x\) or \(y\). This smaller graph is strong since \(B\)
+meets \(R\). Each \(q_i\) retains at least \(b-1\ge4\)
+parents, so opposite pairs at \(x\) are permitted.
+
+A path starting at \(r\) that uses \(q_i\to x\) lifts by
+inserting \(P\) before \(x\). If its next arc was available
+only from \(y\), go instead from \(q_i\) to \(t\) and through
+\(K\) to \(y\), using \(y\) in place of \(x\). The added vertices
+avoid \(B\), so neither replacement repeats a vertex.
+
+By minimality some nonroot indegree condition must fail at degree
+\(D\). It holds at \(x\), whose paths to \(r\) have order two.
+Every return from \(B\) lifts by inserting \(P\) before \(x\),
+gaining at least one vertex. Thus at a vertex of old degree below
+\(D\) the new return orders are at most the old degree minus one,
+by \eqref{rt:exact}. This covers the only possible loss, one parent
+at a common child of \(x,y\). Failure therefore requires such
+a child of old degree \(D\) with a new return of order at least
+\(D\). Prepend \(y\) to its lift to obtain \eqref{rt:long}.
+
+\paragraph{Joining the two paths.}
+A longest path in \(K\) ending at \(z\) starts in \(T\), so
+\eqref{rt:long} gives \(d(y)=D\). Since \(j(y)\le b-3\) and
+only \(r,x\) are possible parents outside \(B\cup K\), at least
+two parents of \(y\) lie in \(K\). Even after deleting any one
+vertex of \(K\), a sender to \(y\) survives there, and the first
+longest-path case gives a path from \(T\) to \(y\). Deleting
+\(y\) leaves the path to \(z\).
+
+Thus no single vertex of \(K\cup\{y\}\) meets every path from
+\(T\) to \(\{y,z\}\) in that graph. By Menger's theorem there
+are two vertex-disjoint such paths, allowing a singleton at \(z\).
+Prescribe the one ending at \(z\) as \(P\) in \eqref{rt:long}.
+The other can be prepended at \(y\), since it misses \(P\) and
+uses no vertex of \(B\). This gives a return of order greater
+than \(D\) from a member of \(T\), contrary to \eqref{rt:exact}.
+
+This contradiction excludes \eqref{rt:short}. Taking \(n=D\)
+in the original choice of parameters gives \(H(r)>2D-C(D)-40\).
+Since \(C(D)=o(D)\), this proves Lemma~\ref{lem:constant}.\hfill\(\square\)

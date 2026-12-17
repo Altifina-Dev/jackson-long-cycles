@@ -1,0 +1,320 @@
+\section{Extending the groups to a long cycle}\label{pk:section}
+
+The groups give a cycle of order \(2k+o(k)\). To reach the exact
+bound, start a path at every singleton and at the first vertex of
+every pair. We will extend this family one vertex at a time, keeping
+all vertices already covered. The original pairs may break apart.
+We first recover enough pairs for the final joins. Then we count
+how many vertices lie on paths ready to be joined. This count
+will increase even at a step that splits a pair.
+
+\begin{proposition}\label{pk:packing}
+Let \(k\) tend to infinity through the positive integers and let
+\(M\ge1\) be an integer with \(M=o(k)\).
+Let \(D\) be a strong oriented graph with minimum outdegree at least
+\(k-M+1\). Call a vertex \emph{deficient} if its outdegree is below
+\(k\). Suppose there are vertices \(r_1,r_2\), possibly equal, such
+that for each deficient vertex \(v\) one can choose \(i\in\{1,2\}\)
+for which every path from \(r_i\) to \(v\) has order at most \(k+1\).
+
+Let \(K_0\) have groups satisfying Definition~\ref{gr:structure}
+with \(k\) in place of \(d\). Suppose there is a set \(X_0\)
+of \(o(k)\) vertices such that every cycle in \(D-(K_0\cup X_0)\)
+has order at most \(L\), where \(0\le L=o(k)\). Then for all sufficiently large
+terms \(D\) has a cycle of order at least \(2k-M+1\).
+\end{proposition}
+
+\subsection{Where degrees can fall short}
+
+Assign each deficient vertex to a root satisfying its path bound.
+For each root take a path to first contact with \(K_0\), possibly
+a singleton. All deficient vertices of \(K_0\) assigned to this
+root are in the contact group. Indeed, to a vertex of any different
+group the path can continue in \(K_0\) using at least
+\(|K_0|-2>k+1\) vertices there by Proposition~\ref{gr:groups}.
+
+Remove the at most two contact groups from \(K_0\), leaving the
+ambient graph unchanged, and denote the remaining set by \(K\).
+Its degree conditions persist, and every vertex in \(K\) has
+outdegree at least \(k\) in \(D\). We call vertices outside \(K\)
+\emph{exterior}. Add the at most four removed vertices to \(X_0\)
+to form \(X\). Then \(|X|=o(k)\) and \(K\cup X=K_0\cup X_0\),
+so the cycle bound \(L\) holds outside \(K\cup X\).
+
+\subsection{Increasing the number of covered vertices}
+
+Use the notation \(W,A,B,w,j\) of Definition~\ref{gr:structure}
+for \(K\). Prescribe the set of starts
+\[
+            H=W\cup B,\qquad m=|H|=w+j\ge k-o(k).
+\]
+A \emph{packing} consists of disjoint paths, one from each start,
+allowing singletons. Its \emph{support} is the union of their vertex
+sets. As in the proof of Claim~3.2 of Cheng and Folz~\cite{CF},
+we track the set of successors of the possible ends. Here we have
+several paths and each end has a blank successor assignment.
+We change ends by moving suffixes between paths. If no such
+moves allow us to append a new vertex, we will find a common set
+of possible children for many ends. Its overlap with the ends
+forces more arcs than orientation allows.
+
+\begin{lemma}\label{pk:grow}
+Under the preceding assumptions, a packing whose support contains
+\(K\) and has size at most \(2k-M\) can be replaced by a packing
+with the same starts covering every vertex of the old support
+and exactly one additional vertex, for all sufficiently large terms.
+\end{lemma}
+
+\begin{proof}
+Suppose this is impossible along a subsequence. We will analyse
+the failure on a smaller support. In this auxiliary argument we
+may specify some vertices that must remain ends. All other ends
+are free.
+
+If a free end \(v\) sends to a noninitial vertex \(z\) of a
+different path, move the entire suffix starting at \(z\) to follow
+\(v\). The former predecessor of \(z\) becomes a free end. The
+terminal vertex of the transferred suffix remains an end, so the
+move preserves the specified ends. For any chosen packing and
+specified ends, call every packing obtained by a sequence of
+these moves, including the empty sequence, a \emph{witness}.
+
+Among packings from \(H\) on subsets \(P\) of the original support,
+with \(f\) specified ends, choose one of smallest order \(p=|P|\)
+subject to
+\begin{equation}\label{pk:invariant}
+ \begin{gathered}
+    p+3f\le 2k-M,\quad\text{and every free end in every witness}\\
+    \text{has all its children in \(P\).}
+ \end{gathered}
+\end{equation}
+We vary both the packing and the set of specified ends. The original
+packing with \(f=0\) qualifies, since otherwise a child outside its
+support could be appended. As \(p\ge m\ge k-o(k)\), we have
+\(f\le k/3+o(k)\), so a linear number of ends are free.
+
+Let \(R\) consist of all vertices that are free ends in some
+witness of the chosen packing. A move changes successor assignments
+only at the old and new free ends, both in \(R\). Since every
+noninitial vertex is assigned once, the set \(Q\) of nonblank
+successors assigned by members of \(R\) is the same in all
+witnesses. Put
+\[
+                 Y=H\cup Q,\qquad Z=P\setminus Y.
+\]
+We claim that \emph{every child of every member of \(R\) belongs
+to \(Y\)}. This will give a common set of possible children for
+the degree count.
+
+\medskip
+\noindent\emph{Excluding a child in \(Z\).}
+By \eqref{pk:invariant} it suffices to exclude an arc \(v\to z\)
+from a free end in a witness to a vertex in \(Z\). The predecessor
+\(u\) of \(z\) is outside \(R\). Thus \(z\) is on the path ending
+at \(v\), since otherwise a move would expose \(u\) as a free end.
+
+Remove the suffix from \(z\) to \(v\) and specify \(u\) as one
+more end. The suffix contains neither a start nor a specified end.
+It forms a cycle with \(v\to z\), so at least three vertices are
+removed, preserving the first condition of \eqref{pk:invariant}.
+
+Every sequence of moves on the smaller packing lifts to the old
+one by keeping the removed suffix attached to \(u\), even if
+the path ending at \(u\) changes. Hence each free end of the
+smaller witness is free in the lifted witness, on a different
+path from the removed suffix. It cannot send to \(z\), since it
+could then take the suffix and expose \(u\notin R\). If it sends
+to a later vertex of the suffix, first transfer the part from
+that vertex through \(v\). Now \(v\) is a free end on a different
+path from \(z\), and \(v\to z\) again permits a move exposing
+\(u\). Thus no such end sends to the removed suffix. This proves
+the second condition of \eqref{pk:invariant} on a smaller support,
+a contradiction.
+
+\medskip
+\noindent\emph{How many deficient vertices can lie in the overlap?}
+Write \(n=|Y|\) and \(h=n-k\). In each witness exactly \(m-f\)
+members of \(R\) have blank assignments, since the specified ends
+never belong to \(R\). Hence \(|Q|=|R|-(m-f)\), giving
+\[
+    |R|=n-f,\qquad
+    b:=|R\cap Y|\ge 2n-p-f\ge 2h+M .
+\]
+Only \(o(k)\) vertices of the original support are exterior,
+since it contains \(K\) and has order at most \(2k-M\).
+Consequently \(|R\cap K|=\Omega(k)\), as \(|R|\ge m-f\).
+Each member of \(R\cap K\) has at least \(k\) children in \(Y\),
+so \(h\ge0\).
+
+Let \(t\) count the deficient vertices of \(R\cap Y\).
+We claim \(t\le h+2\). For each root take a shortest path to
+the remaining \(K\), possibly a singleton. Choose \(v\in R\cap K\)
+outside both contact groups, which together have at most four
+vertices.
+
+Suppose \(v\) sends to one of the \(t\) vertices, say \(z\).
+Since \(z\) is deficient, it lies outside \(K\). It must occur
+on the path from its assigned root. Otherwise follow that path,
+continue in \(K\) through at least \(|K|-2>k+1\) vertices to \(v\),
+and append \(z\), violating the root bound. Now \(z\) has at least
+\(k-M+1\) children, all in \(Y\) since \(z\in R\). Only \(o(k)\)
+vertices of \(Y\) are exterior, so \(z\) has a child in \(K\).
+On a shortest path to \(K\) it must therefore immediately precede
+contact. This allows at most two such children \(z\) of \(v\),
+one per root. Thus
+\[
+                 k\le d^+(v)\le n-t+2 ,
+\]
+proving the claim.
+
+On the other hand, sum the outdegrees of the \(b\) vertices of
+\(R\cap Y\). All children lie in \(Y\), and orientation bounds
+the internal arcs of the overlap, so
+\[
+          bk-(M-1)t\le\binom b2+b(n-b).
+\]
+It follows that
+\[
+  (2h+M)(M+1)\le b(b+1-2h)\le 2(M-1)t\le 2(M-1)(h+2).
+\]
+The left end exceeds the right by
+\((M-1)(M-2)+2+4h>0\), since \(M\) is a positive integer.
+This proves the lemma.
+\end{proof}
+
+\subsection{Recovering pairs and closing the paths}
+
+\begin{proof}[Proof of Proposition~\ref{pk:packing}]
+Write \(N=2k-M+1\). If \(|K|\ge N\), use the spanning cycle in
+\(K\) from Proposition~\ref{gr:groups}. Otherwise start with the
+original pairs and singletons. Apply Lemma~\ref{pk:grow} repeatedly
+to obtain a packing covering \(K\) and exactly
+\(r=N-|K|=o(k)\) exterior vertices.
+
+\medskip
+\noindent\emph{Recovering pairs.}
+On this same support, with the same starts, maximize the number
+of arcs from \(B\) to \(A\). We claim that no member of \(B\)
+is a singleton. Otherwise start at such a vertex \(b_1\), numbering
+the original pairs as we encounter them. From \(b_i\) go to its
+original mate \(a_i\). If its current predecessor belongs to \(B\),
+take that predecessor as \(b_{i+1}\). The sequence cannot repeat.
+Indeed, \(b_1\) has no successor, and if \(b_i=b_\ell\) with
+\(1<i<\ell\), their successors give \(a_{i-1}=a_{\ell-1}\), hence
+\(b_{i-1}=b_{\ell-1}\). Thus we reach an \(a_i\) whose predecessor
+lies outside \(B\).
+
+Replace the incoming arcs of all the listed \(a_i\) by their
+original pair arcs. Each listed \(b_i\) was the singleton or has
+just lost its outgoing arc. Each nonstart still has one predecessor,
+and no cycle can be created since every new arc leaves a start.
+This gains one arc from \(B\) to \(A\), proving the claim.
+
+Count two vertices on each path from \(B\) and one on each
+path from \(W\). These account for \(2j+w=|K|\) vertices,
+leaving \(r\) more. Call a path consisting of a single arc
+from \(B\) to \(A\) an \emph{available pair}, regardless of
+the original matching. Count these pairs and the singletons
+in \(W\) as \emph{finished}. Put all other paths on a waiting
+list. At most \(r\) paths exceed the sizes just counted. At
+most \(r\) others wait because they start in \(B\) and their
+second vertex is exterior. These are all the possibilities
+since every vertex of \(W\cup B\) is a start. Thus the waiting
+paths have total order
+\[
+                        e\le 2(2r)+r=5r=o(k).
+\]
+
+\medskip
+\noindent\emph{Finishing one path.}
+We start with \(N-e\) finished vertices and stop as soon as
+there are at least \(N\). At each step we will finish one
+waiting path, extending it if necessary to give its end many
+choices for the final join. We may use one available pair,
+which then ceases to be available. If we use only the second
+vertex of the pair, we return the first to the waiting list as
+a singleton. The key point is that even then the number of
+finished vertices will increase.
+
+No vertex will be lost and the waiting order never increases,
+since we remove a path from the list and return at most a
+singleton. Thus while the finished order is below \(N\), some
+path is waiting and the two collections together cover fewer
+than \(N+e\) vertices, including all of \(K\). In particular
+fewer than \(r+e\) exterior vertices are occupied before a step.
+
+Take a waiting path and extend it greedily through fresh vertices
+outside \(K\cup X\), avoiding all finished and waiting paths.
+Write \(\ell\) for the order of the resulting path and \(v\) for
+its end. We need many children of \(v\) in \(K\), even if we
+have appended a long segment. If \(v\) sends to any vertex on
+the new segment, its arc to the earliest such vertex closes
+a cycle on the suffix from that vertex to \(v\). This cycle
+lies entirely outside \(K\cup X\), so at most \(L\) children
+lie on the segment. This also holds if we appended nothing.
+By maximality every other exterior child was already occupied
+before the step or belongs to \(X\). Hence
+\[
+         |N^+(v)\cap K|\ge k-M+1-(r+e+|X|+L)=k-o(k).
+\]
+Provided each previous step gained at least one
+finished vertex, fewer than \(e\) steps have been taken.
+Thus all but \(o(k)\) vertices on each side of the matching
+still belong to available pairs. Indeed at most \(e\) vertices
+were waiting initially and each step uses at most one pair.
+
+\begin{itemize}
+\item If \(w=\Omega(k)\), finish when \(v\) has at least \(w/6\)
+children in \(W\). Otherwise it has at least
+\[
+                  k-o(k)-j-w/6=w/3-o(k)
+\]
+children in \(B\), since at most \(j\) lie in \(A\).
+Append an available pair beginning at such a child and finish.
+The new end in \(A\) has at least \(k-j-o(k)=w/2-o(k)\)
+children in \(W\) by Definition~\ref{gr:structure}.
+
+\item If \(W=\varnothing\) and \(v\) has at least \(k/4\)
+children in \(B\), finish directly. In all cases so far the
+finished order gains \(\ell\), since any whole pair used was
+already counted.
+
+\item Otherwise \(W=\varnothing\) and \(v\) has at least
+\(3k/4-o(k)\) children in \(A\). Choose an available pair
+\(b\to a\) with \(v\to a\). Append just \(a\), finish, and
+put the singleton \(b\) on the waiting list. The gain is
+\[
+                           (\ell+1)-2=\ell-1 .
+\]
+This is positive. Each waiting path starts in \(B\), whereas
+\(v\notin B\). Indeed, each member of \(B\) receives from all
+but \(o(k)\) vertices of \(A\), so by orientation it has only
+\(o(k)\) children there.
+\end{itemize}
+
+\noindent\emph{Closing.}
+Thus after at most \(e\) steps the finished paths alone cover
+at least \(N\) vertices. Set aside any paths still waiting.
+We apply Lemma~\ref{gr:join}, taking the paths finished in the
+steps above as the additional paths. There are at most
+\(e=o(k)\) of them. The last extension may be long, but
+the lemma only requires disjoint paths with enough links at
+their ends and puts no bound on their orders.
+
+When \(w=\Omega(k)\), the remaining singleton paths in \(W\)
+give the base, missing only \(o(k)\) of \(W\). Each additional
+path starts in \(W\cup B\), with \(\Omega(k)\) parents in \(W\),
+and ends with \(\Omega(k)\) children in \(W\). Both bounds
+remain linear on the base. The available pairs can be included
+with their current matching.
+
+When \(W=\varnothing\), the \(j-o(k)\) available pairs give
+the base. Each additional path starts in \(B\), receiving from
+all but \(o(k)\) vertices of \(A\). Its end has at least \(k/4\)
+children in \(B\) if we finished directly. If we appended
+a vertex of \(A\), this end sends to all but \(o(k)\) vertices
+of \(B\). Thus again each additional path receives links from
+and sends links to linearly many base paths. In either case
+the lemma joins all finished paths into one cycle of order
+at least \(N\).
+\end{proof}

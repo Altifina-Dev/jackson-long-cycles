@@ -1,0 +1,490 @@
+\section{From cycles to paths with a fixed target}\label{sec:target}
+
+When we delete part of the graph, a vertex may lose both parents and
+children. We shall charge for lost parents at the start of a path and
+for lost children at its end. At the end of the reduction only the
+first charge will remain.
+
+\begin{proposition}\label{prop:target}
+Fix an integer \(d\ge10\). Suppose a strongly connected oriented graph
+has minimum indegree and minimum outdegree at least \(d\) and no cycle
+of order greater than \(2d\). There is a strongly connected oriented
+graph \(W\) of order at least two with a vertex \(r\) and nonnegative
+integer charges \(\alpha(x)\) of positive maximum \(A\) such that
+\begin{align*}
+ d^-_W(x)+\alpha(x)&\ge d &&\text{for all }x,\\
+ \lambda_W(x,r)+\alpha(x)&\le d &&\text{if }\alpha(x)>0,\\
+ H_W(x)+A&\le 2d-1 &&\text{if }\alpha(x)=A .
+\end{align*}
+\end{proposition}
+
+The second bound concerns paths ending at \(r\). The third allows
+any last vertex, provided the first vertex has largest charge.
+We do not need to prescribe the charge at \(r\).
+
+Put \(N=2d\). Deleting one vertex turns cycles through that vertex
+into paths between two specified sets. We shall next delete whole
+paths. To justify the charges, we put the deleted path and its two
+end charges on a circle. A path in the remainder can often be
+extended at both ends using a single interval of this circle.
+The same interval count will describe exactly how a component
+giving equality can meet the deleted path.
+
+\subsection{Two charges and a minimum}
+
+Give each vertex of a nonempty oriented graph two nonnegative
+integer charges \(\alpha,\beta\). A vertex with \(\alpha>0\) is
+a \emph{start}, one with \(\beta>0\) a \emph{terminal}. We require
+the following throughout the reduction.
+\begin{itemize}
+\item Every vertex can be reached from a start and can reach a terminal.
+\item Every cycle has order at most \(N\). Every path \(Q\) from a
+start \(x\) to a terminal \(y\) passes the test
+\begin{equation}\label{wt:test}
+                   \alpha(x)+|Q|+\beta(y)\le N+1.
+\end{equation}
+This includes one-vertex paths.
+\item The incoming bound \(d^-+\alpha\ge d\) holds everywhere.
+The outgoing bound \(d^++\beta\ge d\) holds wherever \(\beta<2\).
+\end{itemize}
+Call the graph \emph{full} if the outgoing bound holds everywhere.
+The special role of two comes from a simple operation. If a vertex
+has a child in a region we are about to discard, and that child
+can reach a terminal within the region, we can give the vertex
+terminal charge two. For a test ending there, the child supplies
+one extra vertex and the terminal at least one unit of charge.
+
+The \emph{score} of a path from a start \(x\) is its order plus
+\(\alpha(x)\). Write \(p(v)\) for the largest score at \(v\), over
+paths from starts to \(v\).
+
+\paragraph{The equality examples.}
+Call a charged graph \emph{regular} in this section if it is a
+regular tournament of order \(2k+1\) with both charges constantly
+\(D=d-k>0\). Its order is \(N+1-2D\). Each vertex starts a
+spanning path, so gives equality in \eqref{wt:test}.
+
+In fact, for order greater than one we can fix a cyclic Hamilton
+ordering. Every cut of the tournament has equal numbers of arcs in
+the two directions, by summing outdegrees minus indegrees on one
+side. Hence the tournament is strong. On a longest cycle, an exterior
+vertex with neighbours in both directions on the cycle could be
+inserted between consecutive vertices. Thus each exterior vertex
+either receives from the whole cycle or sends to it. If there are
+any, strength gives a path outside the cycle from the first class
+to the second, by taking a departure and first return. This path
+too could be inserted. Hence the cycle spans. An \emph{opening}
+starts at any vertex and follows this cyclic order to its predecessor.
+For order one use the singleton as its own opening.
+
+\paragraph{The choice of graph.}
+Among graphs satisfying our requirements and belonging to either
+of the following two classes choose one of minimum order \(w\).
+\begin{enumerate}
+\item A weakly connected full graph that is not regular.
+\item A graph with \(\beta\le2\) everywhere and a vertex \(r\)
+reachable from every vertex, with \(\beta(r)=2\) and \(p(r)\le d\).
+\end{enumerate}
+The first class contains an example by the hypothesis of
+Proposition~\ref{prop:target}. Delete any vertex \(h\) of the
+given graph and take a weak component of the remainder. Give
+initial charge one to the children of \(h\) and terminal charge
+one to its parents, with all other charges zero. Strength supplies
+both reachabilities, and closing through \(h\) gives \eqref{wt:test}.
+The charges cover both degree losses. Orientation rules out a
+vertex with both charges positive, so this example is not regular.
+
+Our aim is to show that a minimum graph must belong to the second
+class. We shall use the same consequence of minimality both to
+exclude the first class and to remove the terminal restriction in
+the second.
+
+\begin{lemma}\label{wt:closed}
+In any graph satisfying the requirements, if \(p(v)\le d\), then
+the set of ancestors of \(v\) has order at least \(w\).
+
+Now suppose the graph has order at most \(w\). Let \(Z\) be a
+nonempty set of order less than \(w\), closed under children, with
+the outgoing bound holding throughout \(Z\). Then \(Z\) has no
+incoming arc from outside, and every weak component of the graph
+induced by \(Z\) is regular.
+\end{lemma}
+
+\begin{proof}
+For the first assertion keep just the ancestors of \(v\), including
+\(v\). Cap terminal charges at two and give terminal charge two to
+\(v\) and to every vertex with an exterior child. No parent is lost.
+Paths to an ancestor use only ancestors, so reachability from starts
+persists. Every vertex kept can reach \(v\). At \(v\) the new test
+follows from \(p(v)+2\le N+1\). At a vertex with an exterior child
+use the extension described above. Once outside the ancestors a path
+cannot return, so we may continue all the way to an old terminal.
+This gives a graph of the second class.
+
+For the second assertion, each exterior parent \(u\) of \(Z\) has
+all its ancestors outside \(Z\), by closure. There are fewer than
+\(w\) of them, so \(p(u)\ge d+1\). Restrict to \(Z\) and give
+initial charge \(d\) to each vertex receiving an arc from outside.
+The degrees are covered. Reachability from starts follows by taking
+the last entry into \(Z\) on an old path if needed, and reachability
+of terminals follows by closure.
+
+Every test from a receiver is now strict. Indeed, if \(u\) sends
+to that receiver, prepend a path of score at least \(d+1\) ending
+at \(u\). This supplies at least one more unit in the old test than
+the new charge \(d\), and the prefix misses \(Z\). Thus every weak
+component in \(Z\) is full and satisfies all the requirements.
+It is smaller than \(w\), hence regular by the first class in the
+minimum. An opening from a receiver would contradict strictness.
+There are no receivers, so the regularity holds with the original
+charges on \(Z\).
+\end{proof}
+
+\subsection{Deleting a path and counting on a circle}
+
+Let \(P=p_1\ldots p_m\) be a path from a vertex of largest initial
+charge \(a\) to one of largest terminal charge \(b\). Both charges
+are positive. Consider three ways to lengthen \(P\) using a path
+off \(P\), always preserving the two end charges. We can insert
+the path between consecutive vertices, prepend it if its first
+vertex has charge \(a\), or append it if its last vertex has charge
+\(b\), provided the joining arcs exist. These operations keep every
+vertex of \(P\). This will matter in the last step of the proof.
+We allow \(m=1\), in which case only the two end operations apply.
+
+Delete \(P\). For each remaining vertex \(v\) record its contacts
+with \(P\) and add the losses to its charges as follows.
+\[
+ \begin{aligned}
+ I_v&=\{i:p_i\to v\}, & \alpha'(v)&=\alpha(v)+|I_v|,\\
+ J_v&=\{j:v\to p_j\}, & \beta'(v)&=\beta(v)+|J_v|.
+ \end{aligned}
+\]
+The increases preserve both degree bounds wherever they held.
+For reachability from starts, restart an old path just after its
+last visit to \(P\) if there is one. For reachability of terminals,
+stop just before the first visit. Only the path tests need proof.
+
+Use a circle of \(n=m+a+b-1\) positions, numbered in increasing
+order, with \(n\) followed by
+one. By \eqref{wt:test} on \(P\), the slack
+\(\Delta=N-n\) is nonnegative. The \emph{real} positions
+\(1,\ldots,m\) stand for the vertices of \(P\). Among the added positions let
+\(c=m+b\). There are \(b\) places from \(m+1\) to \(c\) and
+\(a\) from \(c\) to \(n\), counting \(c\) in both. Put
+\begin{equation}\label{wt:circle}
+ B_v=I_v\cup[c,c+\alpha(v)-1],\qquad
+ E_v=J_v\cup[c-\beta(v)+1,c].
+\end{equation}
+Here an interval of length zero is empty. The maximality of \(a,b\)
+makes both added intervals fit, and the two sets have sizes
+\(\alpha'(v),\beta'(v)\). Thus \(B_v\) records what can precede
+a path beginning at \(v\), and \(E_v\) what can follow a path ending
+there. The common position \(c\) lets us count a charge at each end
+when we split an interval at that place. For a path off \(P\)
+from \(x\) to \(y\), Figure~\ref{fig:circle} shows the two
+intervals we add.
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,font=\small]
+\draw[ink,->,thick] (0,0) -- (4.2,0);
+\draw[ink!60] (4.2,0)--(10.3,0);
+\draw[ink,->,rounded corners=5pt]
+ (10.3,0)--(10.85,0)--(10.85,-.83)--(-.55,-.83)--(-.55,0)--(0,0);
+\draw[ink,->,line width=1.1pt] (7.5,.16)--(5.62,.16);
+\draw[ink,->,line width=1.1pt] (7.5,.16)--(9.38,.16);
+\node[above] at (6.23,.16) {\(\beta(y)\) places};
+\node[above] at (8.83,.16) {\(\alpha(x)\) places};
+\node[above] at (2.1,.16) {real positions on \(P\)};
+\foreach \x/\lab in {0/1,4.2/m,5.05/{m+1},7.5/c,10.3/n}{
+ \fill[ink] (\x,0) circle (1.45pt);
+ \node[below=1pt] at (\x,0) {\(\lab\)};
+}
+\draw[ink,thin] (7.5,0)--(7.5,.16);
+\end{tikzpicture}
+
+\refstepcounter{figure}\label{fig:circle}
+\small\textbf{Figure~\thefigure.} The added intervals for \(E_y\)
+and \(B_x\) share \(c\) when both charges are positive.
+\end{minipage}
+\end{center}
+
+\begin{lemma}\label{wt:gaps}
+Suppose none of the three operations can lengthen \(P\). For every
+path \(Q\) of order \(s\) from \(x\) to \(y\) off \(P\), each of the
+first \(\max\{1,s-\Delta\}\) positive translates of \(B_x\) on the
+circle misses \(E_y\). In particular all path tests hold with the
+increased charges.
+\end{lemma}
+
+\begin{proof}
+First consider a single step from \(B_x\) to \(E_y\). Between real
+positions it would insert \(Q\). A step from \(m\) to \(m+1\)
+would append \(Q\), since \(m+1\in E_y\) requires \(\beta(y)=b\).
+A step from \(n\) to one would prepend \(Q\), since \(n\in B_x\)
+requires \(\alpha(x)=a\). No step between two added positions
+is possible, by the directions of the intervals in \eqref{wt:circle}.
+
+To see why longer steps are also forbidden when \(s\) is large,
+take \(i\in B_x\), \(j\in E_y\). Write \(t\) for the positive
+forward distance from \(i\) to \(j\), using \(t=n\) if \(i=j\).
+Consider the complementary interval, running forward from \(j\)
+to \(i\) inclusive. It has \(n+1-t\) positions, a single position
+when \(i=j\).
+
+If the interval misses \(c\), both ends are real and \(j\le i\).
+Close \(Q\) by following \(P\) from \(p_j\) through \(p_i\).
+The cycle bound gives
+\[
+                         s+n+1-t\le N .
+\]
+If the interval contains \(c\), split it there, counting \(c\)
+twice. The two parts provide a prefix and suffix for \(Q\), with
+their charges, as follows.
+\begin{itemize}
+\item From \(c\) to \(i\), if \(i\) is real, we count \(a+i\)
+places. Use the prefix of \(P\) through \(p_i\), with initial
+charge \(a\). If \(i\) is added, omit the prefix. The initial
+charge \(\alpha(x)\) covers all places from \(c\) to \(i\).
+\item From \(j\) to \(c\), if \(j\) is real, we count \(m-j+1+b\)
+places. Use the suffix from \(p_j\), with terminal charge \(b\).
+If \(j\) is added, omit the suffix and use \(\beta(y)\).
+\end{itemize}
+When both real pieces are used we have \(i<j\), so they are
+disjoint. The test on the resulting path gives
+\[
+                         s+n+2-t\le N+1 .
+\]
+Both inequalities say \(t\ge s-\Delta+1\). Together with the
+single-step observation this proves the assertion about translates.
+
+Now let \(h=\max\{1,s-\Delta\}\) and suppose \(B_x,E_y\) are
+nonempty, as required for a new test. The union of the first \(h\)
+positive translates of \(B_x\) has size at least \(|B_x|+h-1\).
+Indeed, on adding a translate, the new union contains the preceding
+union and its shift by one. A nonempty proper subset of the circle
+gains at least one position under this operation, and each union
+misses \(E_y\). Consequently
+\[
+          \alpha'(x)+\beta'(y)+s-\Delta-1
+           \le |B_x|+|E_y|+h-1\le n ,
+\]
+which is \eqref{wt:test} with the increased charges.
+\end{proof}
+
+\subsection{Where a regular component can meet the path}
+
+If a regular component remains, its openings give equality in the
+last count. We shall use one opening to locate an interval, then
+move the start by one vertex to see where that interval must begin.
+
+\begin{lemma}\label{wt:opening}
+Under the assumptions of Lemma~\ref{wt:gaps}, suppose a weak
+component \(C\) of the remainder is regular with common increased
+charge \(D\) and has contacts both ways with \(P\). Then every
+vertex of \(C\) had charges \(a,b\) before deletion. Its parents
+on \(P\) form the first \(D-a\) positions, and its children the
+last \(D-b\) positions. Both segments are nonempty.
+
+If \(P\) was longest between the two charge maxima, the middle
+segment between these two segments has order \(|C|\).
+\end{lemma}
+
+\begin{proof}
+Write \(q=|C|=N+1-2D\) and put
+\[
+                 L=q-\Delta=n+1-2D .
+\]
+At each single vertex \(v\in C\), the sets \(B_v+1\) and \(E_v\)
+are disjoint by Lemma~\ref{wt:gaps}. Each has size \(D\), so
+\(2D\le n\), or \(L\ge1\).
+
+If \(L=1\), then \(E_v\) is exactly the complement of \(B_v+1\).
+Thus \(B_v\cap E_v\) consists of the beginnings of the cyclic runs
+of \(B_v\), the positions in \(B_v\) whose predecessors lie outside.
+There is at least one, since \(0<D<n\). No real position can belong
+to both sets, by orientation. The only possible common added position
+is \(c\), by \eqref{wt:circle}. Hence \(B_v\) is a single interval
+beginning at \(c\), and \(E_v\) is an interval ending there.
+
+Suppose \(L\ge2\). Take an opening of \(C\) from \(x\) to its
+predecessor \(y\) in the cyclic Hamilton ordering. The union of
+the first \(L\) positive translates of \(B_x\) misses \(E_y\).
+It therefore has size at most \(n-D=D+L-1\). Starting at size
+\(D\), each increase must be exactly one. In particular the second
+translate gains just one place over the first. Each cyclic run
+contributes one such place, so \(B_x\) is an interval. The complement
+of the union is precisely \(E_y\). For some \(z\), with intervals
+now read cyclically, this says
+\begin{equation}\label{wt:intervals}
+             B_x=[z,z+D-1],\qquad E_y=[z-D+1,z].
+\end{equation}
+
+To compare this description with the one at \(x\) itself, let
+\(x^+\) be its successor. First omit \(x\) from the opening,
+giving a path from \(x^+\) to \(y\) of order \(q-1\). Thus the first
+\(L-1\) positive translates of \(B_{x^+}\) still miss \(E_y\).
+Equivalently \(B_{x^+}\) misses the first \(L-1\) negative translates
+of \(E_y\). By \eqref{wt:intervals} these cover every position
+except \([z,z+D]\).
+
+Now append \(x\) to that shorter path. This gives the next full
+opening, from \(x^+\) to \(x\). Its initial set \(B_{x^+}\) is
+an interval of length \(D\) inside \([z,z+D]\), so begins at
+\(z'=z\) or \(z+1\). Here \(D+1<n=2D+L-1\), so the containing
+interval is proper. By \eqref{wt:intervals} for the new opening,
+\(z'\) belongs to \(E_x\). But \(z\in B_x\), so \(z'=z+1\)
+would violate the single-step exclusion at \(x\). Hence \(z=z'\)
+belongs to \(B_x\cap E_x\). As before, only \(c\) is possible.
+
+In both cases every initial interval starts at \(c\), and every
+terminal interval ends at \(c\). Each has size \(D\). There are
+\(a\) added places from \(c\) to \(n\) before the initial interval
+can wrap to position one, and \(b\) from \(m+1\) to \(c\) at the
+end of the terminal interval. Since there are contacts in both
+directions, \(D>a,b\). Each vertex therefore uses all \(a\) and
+all \(b\) added places on the respective sides, giving the old
+charges \(a,b\). Its remaining places are the claimed prefix
+and suffix of real positions.
+
+The middle has order
+\[
+                  m-(D-a)-(D-b)=L .
+\]
+Replacing it by an opening of order \(q=L+\Delta\) preserves the
+two ends of \(P\), since both contact segments are nonempty.
+If \(P\) was longest between the maxima we must have \(\Delta=0\),
+as required.
+\end{proof}
+
+\subsection{Exchanging the middle of a longest path}
+
+\begin{lemma}\label{wt:full}
+No graph of the first class has order \(w\).
+\end{lemma}
+
+\begin{proof}
+Suppose \(F\) is such a graph. It is strong. Otherwise a sink
+strong component would be a proper closed set, isolated by
+Lemma~\ref{wt:closed} since \(F\) is full. This would contradict
+weak connectivity.
+
+Take any longest path \(P=p_1\ldots p_m\) from a vertex of largest
+initial charge \(a\) to one of largest terminal charge \(b\).
+Such a path exists by strength. It cannot span \(F\), since then
+\eqref{wt:test} would give
+\[
+                     w\le (d-a)+(d-b)+1.
+\]
+Every vertex has indegree at least \(d-a\) and outdegree at least
+\(d-b\). Orientation would force equality throughout. Thus \(F\)
+would be a tournament with both degrees constant, hence equal,
+and with both charges constant since the degree bounds must be
+tight. This would be a regular example.
+
+None of the three extensions of \(P\) is possible by maximality.
+Thus deletion gives all increased tests by Lemma~\ref{wt:gaps},
+and the remainder is full. Each weak component is smaller than
+\(w\), so must be regular. It has contacts both ways with \(P\)
+by strength of \(F\). By Lemma~\ref{wt:opening} every vertex off
+\(P\) has both old charge maxima and sends to \(p_m\). This holds
+for \emph{every} longest path between the maxima.
+
+Fix one remaining component \(C\), of common increased charge \(D\)
+and order \(q=N+1-2D\).
+Write \(P=U X V\), where \(U,V\) are its nonempty contact prefix
+and suffix, and \(X\) is the middle of order \(q\). Exchange
+\(X\) for an opening of \(C\). The new path is again longest
+between the maxima and still ends at \(p_m\). Now \(X\) lies
+outside it, so every vertex of \(X\) also has both old maxima
+and sends to \(p_m\).
+
+Return to the original \(P\). Its last vertex \(p_m\) has at least
+\[
+                   d-b=|V|+(q-1)/2
+\]
+children, using \(|V|=D-b\). No child lies outside \(P\) or
+in \(X\), since all those vertices send to \(p_m\). At most
+\(|V|-1\) children lie in \(V\), which contains \(p_m\) itself.
+Hence \(p_m\) has a child \(z\) in \(U\).
+
+We can now use both \(C\) and \(X\). Split \(U=U_1U_2\) just
+before \(z\), so \(U_2\) starts at \(z\). Take an opening \(R\)
+of \(C\) and use the order
+\[
+                         U_1\ R\ V\ U_2\ X .
+\]
+Every vertex of \(U\) sends to the first vertex of \(R\), and the
+last vertex of \(R\) sends to the first vertex of \(V\).
+The arc \(p_m\to z\) joins \(V\) to \(U_2\). If \(U_1\) is empty,
+start at \(R\), whose first vertex has initial charge \(a\).
+The last vertex of \(X\) has terminal charge \(b\). Thus the new
+path joins the maxima and uses all of \(P\) and \(C\), a contradiction.
+\end{proof}
+
+\subsection{Allowing any last vertex}
+
+\begin{proof}[Proof of Proposition~\ref{prop:target}]
+By Lemma~\ref{wt:full} our minimum graph \(W\) belongs to the
+second class. It is strong. Otherwise take an arc entering the
+strong component of \(r\) from a vertex \(u\) outside it. Every
+path to \(u\) avoids this component and can continue through the
+arc to \(r\), so \(p(u)<p(r)\le d\). Its ancestors would contradict
+Lemma~\ref{wt:closed}. A singleton would need initial charge at
+least \(d\), giving score at least \(d+1\) at \(r\). Thus \(w\ge2\).
+
+The incoming bound is part of the requirements, and \(p(r)\le d\)
+gives all the asserted bounds to \(r\). The largest initial charge
+\(A\) is positive by reachability from starts. Call a vertex with
+\(\beta=2\) a \emph{full terminal}. By \eqref{wt:test} a path
+from a vertex of charge \(A\) to a full terminal has order at most
+\(N-1-A\). We must prove this bound without the terminal restriction.
+
+Suppose a path \(Q\) from a vertex of charge \(A\) is longer.
+The idea is to turn its last part into a set containing no full
+terminal. We will be able to lengthen a path to a full terminal
+while keeping some of this set in the remainder.
+
+More precisely, we seek a path \(P\) from a vertex of charge \(A\)
+to a full terminal and a set \(Z\) closed under children in \(W-P\)
+with
+\begin{equation}\label{wt:reserve}
+          \beta(v)<2\quad(v\in Z),\qquad
+          |Z|>N-1-A-|P|.
+\end{equation}
+The right side is nonnegative by the bound just proved for \(P\).
+To find a first pair, consider positions of \(Q\) from which a
+full terminal can be reached with all further vertices outside
+\(Q\). There is at least one such position. Indeed, take the last
+visit to \(Q\) on a path from its start to \(r\), itself a full
+terminal. Choose the largest eligible position \(i\) on \(Q\).
+Complete the prefix through \(i\) in this way to get \(P\).
+
+Since \(|P|\le N-1-A<|Q|\), the tail after \(i\) is nonempty.
+Let \(Z\) consist of all vertices reachable from its first vertex
+in \(W-P\). It contains that tail, so
+\[
+                  |Z|\ge |Q|-i>N-1-A-|P| .
+\]
+If \(Z\) contained a full terminal, the last visit to \(Q\) on
+a path in \(W-P\) from the first vertex of the tail to this terminal
+would give a later choice than \(i\). Thus \eqref{wt:reserve} holds.
+
+Now maximize \(|P|\) over all such pairs. We no longer prescribe a
+prefix, or even a particular first vertex of charge \(A\). None
+of the three extensions in Lemma~\ref{wt:gaps} is possible.
+Indeed, using \(s\) new vertices keeps all of \(P\) and decreases
+the right side of \eqref{wt:reserve} by \(s\). The surviving part
+of \(Z\) is still closed in the new remainder and loses at most
+\(s\) vertices, so it still satisfies the strict inequality.
+
+Lemma~\ref{wt:gaps} gives all increased tests off \(P\).
+The outgoing bound held everywhere in \(Z\) since its old terminal
+charges were below two, so it still holds there. Thus
+Lemma~\ref{wt:closed} makes every weak component in \(Z\) regular
+and isolated in \(W-P\). There is at least one such component,
+and it has contacts both ways with \(P\) by strength of \(W\).
+Lemma~\ref{wt:opening} now forces every old terminal charge in
+that component to equal two, contrary to \eqref{wt:reserve}.
+This proves the required bound on paths with arbitrary last vertex.
+\end{proof}

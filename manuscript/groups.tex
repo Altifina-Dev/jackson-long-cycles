@@ -1,0 +1,734 @@
+\section{Successors on a path}\label{gr:section}
+
+The vertices we need for Section~\ref{sec:descent} will come from a
+path ending at a prescribed vertex \(x\). We seek a set \(U\) on
+this path whose vertices send many arcs to the immediate successors
+of \(U\). Counting the overlap with these successors gives a lower
+bound on the order of the path. When the bound is nearly tight,
+the same count will give us groups that we can join into a cycle.
+
+On a path \(Z\), write \(v^+\) for the immediate successor of
+any vertex \(v\) except the last, and \(U^+\) for the set of
+successors of the vertices of \(U\).
+
+\begin{lemma}\label{gr:search}
+Fix \(0<\delta\le 1/100\). For all sufficiently large integers \(k\),
+let \(D\) be a strong oriented graph of minimum outdegree at least \(k\),
+and fix \(x\in V(D)\). If every path ending at \(x\) has order at most
+\(3k\), there are a path \(Z\) ending at \(x\) and a nonempty
+\(U\subseteq V(Z)\setminus\{x\}\) such that
+\begin{equation}\label{gr:target}
+       |N^+(u)\cap U^+|\ge (1-\delta)k\qquad(u\in U).
+\end{equation}
+With or without the upper bound, some path ending at \(x\) has order
+at least \((2-2\delta)k\). By reversal, in a strong oriented graph of
+minimum indegree at least \(k\) there is such a path starting at any
+prescribed vertex.
+\end{lemma}
+
+Here is why successors give the factor two. Put \(W=U\cap U^+\)
+and \(B=U^+\setminus U\). If \(W\ne\varnothing\), some vertex in
+\(W\) has at most \((|W|-1)/2\) children there by orientation, so
+\((1-\delta)k\le (|W|-1)/2+|B|\). If \(W=\varnothing\), we have
+\(|B|=|U^+|\ge(1-\delta)k\). Since \(|U|=|U^+|\), in both cases
+\begin{equation}\label{gr:union}
+          |Z|\ge |U\cup U^+|=|W|+2|B|\ge (2-2\delta)k .
+\end{equation}
+If the upper bound fails there is already a longer path. Thus
+only \eqref{gr:target} remains to be proved.
+
+We first show how to leave a longest path between specified ends
+if we cannot find \(U\) on it. We will apply this in a smallest
+strong subgraph admitting two paths, one entering the subgraph and
+the other leaving it for \(x\), subject to a length inequality.
+One departure will allow us to shrink the subgraph and still
+satisfy the inequality.
+
+\subsection{Leaving a longest path}
+
+We want to travel some distance on a path \(Z\) before leaving it.
+We therefore allow departures only at a set \(T\) that can exclude
+a short initial interval. In the region we reach, the lemma controls
+the number of children on \(Z\) only in \(T^+\).
+
+\begin{lemma}\label{gr:leave}
+Fix \(0<\delta\le1/100\), \(0<\eta<\delta/10\) and take \(k\)
+sufficiently large. Let \(J\) have minimum outdegree at least
+\((1-\delta/4)k\). Let \(Z\) be a longest path in \(J\) between
+two specified distinct ends in the given direction, with \(|Z|\le3k\).
+Let \(T\) be a nonempty subset of \(Z\) excluding its last vertex,
+with \(|Z\setminus T|\le\delta k/4\). Put \(B_0=V(J)\setminus V(Z)\).
+At least one of the following holds.
+\begin{enumerate}
+\item Some nonempty \(U\subseteq T\) satisfies \eqref{gr:target}.
+\item There are \(w\in T\), a set \(F\subseteq B_0\) of order
+      below \(\eta k\), and a sink \(K\) of \(J[B_0\setminus F]\)
+      reachable from \(w\) with all later vertices in
+      \(B_0\setminus F\). Every vertex of \(K\) has fewer than
+      \(\eta k\) children in \(T^+\).
+\end{enumerate}
+\end{lemma}
+
+\paragraph{A choice used twice.}
+Suppose we make \(m\) choices from finite nonempty sets, the available
+choices at each step allowed to depend on earlier ones. There are
+\(N\) tests. At each step each test succeeds on a fraction at least
+\(c>0\) of the available choices. For fixed \(c\) and
+\(\log N=o(m)\), we can make each test succeed at least \(cm/2\)
+times for large \(m\).
+
+Indeed, give each test weight one and halve its weight each time
+it succeeds. By averaging, some choice succeeds on tests carrying
+at least a fraction \(c\) of the current total weight. Make such a
+choice at every step. The final total weight is at most
+\[
+             N(1-c/2)^m\le N e^{-cm/2}<2^{-cm/2}
+\]
+for large \(m\), since \(\log 2<1\). A test with fewer than
+\(cm/2\) successes would alone exceed this total.
+
+\begin{proof}[Proof of Lemma~\ref{gr:leave}]
+Suppose the first conclusion fails. Starting with \(U=T\), delete
+a vertex with fewer than \((1-\delta)k\) children in \(U^+\) until
+\(U\) is empty. At each deletion the vertex has at least
+\(\delta k/2\) children in \(B_0\) and the successors of earlier
+deletions combined. Indeed at least \(3\delta k/4\) children are
+outside the current \(U^+\) and at most \(\delta k/4\) of these lie
+on \(Z\) outside \(T^+\).
+
+Call a vertex of \(T\) \emph{active} if it has at least
+\(\delta k/4\) children in \(B_0\). The first deletion is active.
+Each nonactive vertex sends to the successors of at least
+\(\delta k/4\) earlier deletions. A \emph{return vertex} is a vertex
+of \(B_0\) with at least \(\eta k\) children in \(T^+\).
+
+Consider paths from an active vertex \(w\) to return vertices
+staying in \(B_0\) after \(w\). If for some \(w\) there are fewer
+than \(\lceil\eta k\rceil\) such paths disjoint except at \(w\),
+the second conclusion follows. Indeed, apply Menger's theorem
+in \(J[B_0]\) between the children of \(w\) there and the return
+vertices, allowing singleton paths and deletion of endpoints.
+A set \(F\) of order less than \(\eta k\) separates them.
+At least one child survives. The vertices reachable from the
+surviving children in \(J[B_0\setminus F]\) include a sink of
+that graph and no return vertex.
+
+\medskip
+\noindent\emph{Choosing simultaneous replacements.}
+Assume then that each active vertex has a family of
+\(\lceil\eta k\rceil\) such paths. Fix one family per active vertex
+and let \(B_1\) be the union of their ends. This gives
+\(|B_1|\le3k\lceil\eta k\rceil\) regardless of the order of \(J\).
+Any set of at most \(\eta k\) active vertices can be linked
+simultaneously to \(B_1\) by disjoint paths staying in \(B_0\)
+after their starts. In fact, deleting fewer vertices than the number
+of starts leaves a start and an intact path of its family. Apply
+Menger's theorem keeping just the arcs of \(J[B_0]\) and the arcs
+from the chosen starts into \(B_0\).
+
+Choose \(m=\lfloor\eta k/4\rfloor\) members of \(T\) without
+replacement to form a set \(X\). We want many available successors
+within \(X^+\), both for direct arcs and for arcs returning from
+outside \(Z\). Use the weight argument with the following tests
+on a candidate \(y\).
+\begin{itemize}
+\item For each nonactive \(v\in T\), require \(v\to y^+\) and
+      that \(y\) was deleted before \(v\).
+\item For each \(z\in B_1\), require \(z\to y^+\).
+\end{itemize}
+Since the first deletion is active, \(B_1\ne\varnothing\).
+Each test starts with at least \(\eta k\) eligible vertices. At
+most \(m\) have been used at any step, out of at most \(3k\)
+candidates. Thus \(c=\eta/5\) suffices and we can obtain at least
+\(\eta m/10\) successes for each of the \(O(k^2)\) tests.
+
+Link the active vertices in \(X\) to \(B_1\) as above, and assign
+each other vertex of \(X\) its singleton path. Write \(v'\) for the
+last vertex of the path assigned to \(v\). Draw an auxiliary arc
+from \(v\) to \(y\) in \(X\) if \(v'\to y^+\) in \(J\), excluding
+\(y=v\) and \(y^+=v\). When \(v\) is nonactive require also that
+\(y\) was deleted before \(v\). The minimum outdegree is at least
+\(\beta m\) for \(\beta=\eta/20\) and large \(k\), allowing for
+both exclusions. Every auxiliary cycle contains an active vertex,
+since deletion times cannot decrease all the way around.
+
+\medskip
+\noindent\emph{Ordered substitutions.}
+Close \(Z\) formally by a link from its last vertex to its first.
+An auxiliary arc \(v\to y\) lets us replace the arc out of \(v\)
+by its assigned path and the arc to \(y^+\). Doing this around one
+auxiliary cycle reassigns the same set of successors, but can split
+the formal cycle into several cycles. We use the ordered substitutions
+of Ren, Xue and Yang~\cite[Section~3]{RXY} to keep a single cycle.
+The key is to use \(j\) copies of a \(j\)-cycle in matching orders.
+
+First we find many short auxiliary cycles. Fix an integer \(s\)
+with \(s(1-\beta)^{s-1}<1/2\). Among the \(s\)-subsets of \(X\)
+containing a given vertex, at most a fraction \((1-\beta)^{s-1}\)
+contain none of its children, by filling the other \(s-1\) places
+successively. Summing over vertices and using
+\(m\binom{m-1}{s-1}=s\binom ms\), more than half of all
+\(s\)-subsets induce positive minimum outdegree. Each such subset
+contains a cycle. Thus for some \(2\le j\le s\), at least
+\(\binom ms/(2s)\) subsets contain a \(j\)-cycle. Order each
+such cycle starting at an active vertex. Each particular ordered
+tuple belongs to just \(\binom{m-j}{s-j}\) subsets. We have found
+\(\Omega(m^j)\) distinct ordered tuples.
+
+Number \(X\) from \(1\) to \(m\) in its order along \(Z\),
+writing \((x_1,\ldots,x_j)\) for a tuple of positions.
+Discard tuples having two coordinates at distance at most
+\(\sqrt m\) in this numbering. There are only
+\(O_j(m^{j-1/2})\) such tuples, by choosing the two coordinates,
+the first position and its distance to the second, and then the
+other \(j-2\) positions. Group the remaining tuples by
+\[
+   \left(\left\lfloor x_1/\sqrt m\right\rfloor,
+          x_2-x_1,\ldots,x_j-x_1\right).
+\]
+There are only \(O_j(m^{j-1/2})\) groups. Since \(j\) is bounded,
+some group contains \(j\) tuples for large \(m\).
+
+Write these tuples as the columns of an array \((v_{i,b})\),
+in increasing order of their first positions, using vertex names
+again. Each column is a translate of the first by less than
+\(\sqrt m\) positions. Consequently the vertices of each row
+occur in order on \(Z\), and the intervals spanned by distinct
+rows are disjoint.
+
+\medskip
+\noindent\emph{Recovering the prescribed ends.}
+Read row indices modulo \(j\). At each \(v_{i,b}\) take its assigned
+path and then the arc to \(v_{i+1,b}^+\), in place of its original
+successor arc. The column being an auxiliary cycle supplies all the
+arcs required. Each selected successor receives one new path and all
+exterior vertices used by different paths are distinct, so the result
+is a union of cycles.
+
+Let \(\pi\) be the cyclic permutation of the rows in their order
+on \(Z\). From \(v_{i,b}\) the next selected vertex encountered is
+\[
+ \begin{cases}
+    v_{i+1,b+1} & \text{if } b<j,\\
+    v_{\pi(i+1),1} & \text{if } b=j.
+ \end{cases}
+\]
+Indeed, we arrive just after \(v_{i+1,b}\) and follow the old
+cycle to the next selected vertex. For example, with three columns
+the successive selected positions starting at \((1,1)\) are
+\((2,2)\), \((3,3)\), then \((\pi(1),1)\). Only at the last
+step do we run beyond the end of a row.
+
+In general, in \(j\) steps from \(v_{i,1}\)
+the row index advances \(j\) times, returning to \(i\), and then
+\(\pi\) applies. Thus the first return to column one is at
+\(v_{\pi(i),1}\). All of column one lies on one cycle. These
+traversals visit all other columns too, and every unchanged segment
+leads to a selected vertex.
+We therefore have one cycle containing all of \(Z\) and at least
+one exterior vertex, since the first row is active. The formal link
+is unchanged because its tail was excluded from \(T\). Cutting there
+gives a longer path between the prescribed ends, a contradiction.
+\end{proof}
+
+\subsection{One departure, two paths}
+
+\begin{proof}[Proof of Lemma~\ref{gr:search}]
+Assume that every path ending at \(x\) has order at most \(L=3k\)
+and that none gives \eqref{gr:target}. Every cycle has order at
+most \(L\) as well. Indeed, take a path from the cycle to \(x\),
+beginning at its last visit to the cycle, and precede it by the
+whole cycle opened to end there. This includes \(x\) on the cycle.
+
+We will track a path \(P\) entering a strong subgraph and a path
+\(Q\) leaving it for \(x\). They may intersect. We never concatenate
+them. When we pass to a smaller subgraph we may lose some children
+of its vertices. We can afford a small loss by lengthening \(P\)
+up to a departure. A large loss gives us an arc back near the start
+of a long path, allowing a much larger gain on \(Q\). In this proof
+\emph{lengths} count edges, while orders still count vertices.
+
+\medskip
+\noindent\emph{An exit to \(x\).}
+Set \(t=\delta/100\) and \(q=\lceil(1-10t)k\rceil\).
+We allow a loss of \(k-q\) children to secure an exit.
+Choose \(C\) of maximum order containing \(x\) such that all its
+vertices reach \(x\) inside \(C\) and \(H=D-C\) contains a nonempty
+subgraph of minimum outdegree at least \(q\). The singleton \(\{x\}\)
+qualifies since \(k-1\ge q\) for large \(k\). Then \(H\) itself
+has minimum outdegree at least \(q\). A vertex of smaller outdegree
+in \(H\) would send to \(C\) and belong to no witnessing subgraph,
+so we could add it to \(C\).
+
+\begin{quote}
+If \(K\subseteq H\) is nonempty and strong and each of its vertices
+has at most \(k-q\) children in \(H-K\), then some vertex in \(K\)
+sends to \(C\). In particular, every path in \(H\) to first contact
+with \(K\) has length at most \(L\).
+\end{quote}
+Indeed, if no vertex of \(K\) sends to \(C\), then \(K\) itself
+has minimum outdegree at least \(q\).
+We could then add to \(C\) any vertex of \(H\) sending to \(C\),
+since that vertex lies outside \(K\). Such a vertex exists by
+strength of \(D\). To bound the length, continue the given path
+inside \(K\) to the exit and then through \(C\) to \(x\).
+
+\medskip
+\noindent\emph{Counting lost children.}
+Consider a nonempty strong induced subgraph \(J\subseteq H\) and
+a path \(P\) in \(H\) meeting \(J\) only in its last vertex \(r\).
+For \(v\in J\) let \(g(v)\) count its children in \(H-J\), with
+one exception. For each vertex \(u\) before \(r\) on \(P\), write
+\(P[u,r]\) for the segment including both ends. Omit \(u\) from
+the count if there is no cycle through \(u\) of order at least
+\(tk\) in the graph induced by \(P[u,r]\cup J\).
+
+This exception will let us move past an entrance on no long cycle.
+It has two useful properties.
+\begin{itemize}
+\item Each \(v\) has at most \(\lceil tk\rceil\) omitted children.
+      For an omitted child \(u\), follow \(P[u,r]\), continue in
+      \(J\) to \(v\) and close by \(v\to u\). This is a simple
+      cycle, even if \(v=r\). Its order is below \(tk\), so \(u\)
+      is among the last \(\lceil tk\rceil\) positions before \(r\).
+\item Omissions persist if we extend \(P\) inside \(J\) to first
+      contact with a smaller strong subgraph and use that subgraph
+      in place of \(J\). For each old \(u\) the set tested can
+      only shrink.
+\end{itemize}
+
+Choose also a path \(Q\) from some \(s\in J\) to \(x\) meeting
+\(J\) only at \(s\). Write \(A,B\) for the lengths of \(P,Q\),
+respectively. Put \(\Lambda=20/t\). Among all such \(J,P,Q\)
+with \(A\le L\), minimize \(|J|\) subject to
+\begin{equation}\label{gr:minimum}
+             \Lambda g(v)< L+A+B\qquad(v\in J).
+\end{equation}
+A sink of \(H\) qualifies with a singleton \(P\) and an exit
+through \(C\) for \(Q\). Since \(B\le L\) automatically, the
+coefficient \(\Lambda\) ensures \(g(v)<3L/\Lambda<tk\).
+Even including omitted children each vertex of \(J\) has fewer than
+\(3tk\) children in \(H-J\). Thus \(\delta^+(J)\ge q-3tk\).
+
+For any smaller nonempty strong \(K\subseteq J\), we can keep or
+lengthen \(Q\). Take a path in \(J\) from \(K\) to \(s\), use its
+suffix from the last visit to \(K\), then follow \(Q\). This path
+meets \(K\) only at its start, also when \(s\in K\).
+
+\medskip
+\noindent\emph{A long cycle through the entrance.}
+We claim that \(r\) lies on a cycle of order at least \(tk\)
+in \(J\). Otherwise extend \(P\) inside \(J\) to first contact
+with a sink \(K\) of \(J-r\), which is nonempty by the degree
+bound. The only possible new outside child is \(r\). It is now
+omitted, since the cycle test at \(r\) takes place inside \(J\).
+So no count increases. Even including omitted children each
+vertex of \(K\) loses fewer than \(3tk<k-q\) children in \(H-K\).
+The exit observation bounds the new entering length by \(L\).
+Keeping or lengthening \(Q\) as above preserves \eqref{gr:minimum},
+contradicting minimality.
+
+\medskip
+\noindent\emph{A longest path with a short continuation.}
+We need a long path from \(r\) on which to apply
+Lemma~\ref{gr:leave}. We also need to follow most of that path
+and still reach \(s\) so as to continue along \(Q\).
+Put \(\mu=1/(32\Lambda^2)\). We will choose a longest path \(Z\)
+between \(r\) and a chosen end \(p\ne r\) in \(J\), of order
+\(n\ge\mu tk\), and a path from \(p\) to \(s\) in \(J\).
+Let \(R\) consist of all vertices after \(p\) on this second path,
+which we call the continuation. We require \(|R|\le\mu n\).
+Any vertices of \(R\) on \(Z\) must lie at distance at most
+\(\mu n\) from \(r\) along \(Z\).
+
+If some path in \(J\) from \(r\) to \(s\) has order at least
+\(\mu tk\), take a longest such path with \(p=s\) and
+\(R=\varnothing\). Otherwise open a longest cycle in \(J\)
+through \(r\) as a path \(Z\) from \(r\) to its predecessor \(p\).
+This path has order \(n\ge tk\) and is longest between those
+ends, since any longer path closes by \(p\to r\).
+
+In this second case, take a path in \(J\) from \(Z\) to \(s\)
+beginning at its last contact \(z\) with \(Z\). Prepend the segment
+of \(Z\) from \(r\) to \(z\). The resulting path from \(r\) to
+\(s\) has order below \(\mu tk\le\mu n\), so it avoids \(p\).
+Prepend \(p\to r\) to get the required continuation. Now
+\(|R|<\mu n\) and \(R\cap Z\) is the initial segment through \(z\).
+This includes \(s=r\), when \(R=\{r\}\).
+
+In both cases \(n\le L\), by extending to \(x\) along \(Q\) in
+the first case and by the cycle bound in the second.
+
+\medskip
+\noindent\emph{Leaving \(Z\).}
+Let \(I\) consist of the first \(h\) vertices of \(Z\), where
+\[
+             h=\lfloor n/(4\Lambda)\rfloor,\qquad
+             T=Z\setminus(I\cup\{p\}).
+\]
+Thus we gain at least \(h\) edges by departing at a member of
+\(T\), while even \(\Lambda h\) is at most \(n/4\). Take
+\(\eta=\mu^2t\) in Lemma~\ref{gr:leave}, so \(\eta k\le\mu n\).
+We allow \(\mu n\) each for the continuation and the initial
+positions it may revisit, \(\eta k\) each for the cut and for
+children in \(T^+\), and one for \(r\). Even after multiplication
+by \(\Lambda\) this error is smaller than the gain on entry.
+\begin{equation}\label{gr:error}
+ E=2\mu n+2\eta k+1,\qquad
+ \Lambda E\le n/(8\Lambda)+\Lambda<h .
+\end{equation}
+Here \(4\Lambda\mu=1/(8\Lambda)\) and \(n\ge\mu tk\) grows with \(k\).
+In particular \(\mu n<h\).
+
+Apply Lemma~\ref{gr:leave} to \(Z\) in \(J-(R\setminus Z)\).
+It is still longest between its ends. The minimum outdegree is at
+least \(q-3tk-\mu n\ge (1-\delta/4)k\), and \(T\ne\varnothing\)
+with \(h+1\le\delta k/4\), since \(n\le3k\), \(\mu<t\) and
+\(\Lambda=20/t\). The first conclusion would give \eqref{gr:target}
+on a path ending at \(x\). Indeed, follow \(Z\) from the first
+vertex of \(T\) to \(p\), take the continuation to \(s\) and then
+\(Q\) to \(x\). The suffix of \(Z\) avoids \(R\) and the part of
+\(Q\) after \(s\) lies outside \(J\). This simple path retains
+every vertex of \(T\) with its successor.
+
+Thus we have a departure \(w\in T\), a set \(F\) of order below
+\(\eta k\) and a sink \(K\) of \(J-(R\cup Z\cup F)\). Extend \(P\)
+from \(r\) along \(Z\) to \(w\) and then by the path supplied by
+the lemma to first contact with \(K\). The extension lies in \(J\)
+and stays off \(Z\) after \(w\), so the new path is simple.
+Its length \(A'\) is at least \(A+h\).
+
+Write \(g'(v)\) for the new count at \(v\in K\). Earlier omissions
+persist. By the sink property, any new outside child is in \(R\),
+\(F\) or \(Z\). On \(Z\), the sets \(I^+,T^+\) cover all but
+\(r\), and the lemma bounds the number of children in \(T^+\).
+Hence
+\begin{equation}\label{gr:loss}
+       g'(v)-g(v)\le |N^+(v)\cap I^+|+\mu n+2\eta k+1 .
+\end{equation}
+Even including omitted children each vertex of \(K\) has fewer
+than \(5tk\) children in \(H-K\). Indeed, we started with fewer
+than \(3tk\), and at most \(h+E<2h\le 3k/(2\Lambda)\) are new.
+Thus \(5tk<k-q\) for large \(k\) gives \(A'\le L\) by the exit
+observation.
+
+\medskip
+\noindent\emph{The choice of the leaving path.}
+The only term in \eqref{gr:loss} that could be too large for
+the gain of \(h\) edges is the number of children in \(I^+\).
+These positions are at distances \(1,\ldots,h\) from \(r\).
+
+If no vertex of \(K\) sends to such a position at distance greater
+than \(\mu n\), we have \(g'(v)-g(v)\le E\) for every \(v\in K\).
+Keep or lengthen \(Q\) by the last visit to \(K\) as before.
+By \eqref{gr:error} the increase in \(\Lambda g(v)\) is less
+than \(h\le A'-A\).
+
+Otherwise take one arc from \(K\) to such a position \(u\). Start
+a new leaving path with this arc, follow \(Z\) from \(u\) to \(p\),
+take the continuation to \(s\) and append \(Q\).
+This is a simple path meeting \(K\) only at its start, since
+\(K\) avoids \(Z\cup R\), the suffix from \(u\) avoids \(R\),
+and \(Q\) leaves \(J\) at once. Figure~\ref{fig:entry} shows
+how the two paths can use the same vertices.
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,font=\small]
+\draw[ink,->] (0,1.3)--(1.7,1.3) node[midway,above] {\(P\)};
+\draw[ink,very thick,->] (1.7,1.3)--(6.6,1.3);
+\draw[ink,->] (6.6,1.3)--(9.3,1.3) node[midway,above] {first contact};
+\foreach \x/\lab in {1.7/r,3.2/z,4.9/u,6.6/w,9.3/K}{
+  \fill[ink] (\x,1.3) circle (1.5pt);
+  \node[below=1pt] at (\x,1.3) {\(\lab\)};
+}
+\draw[ink,->] (0,0)--(1.5,0) node[midway,above] {arc};
+\draw[ink,very thick,->] (1.5,0)--(4.5,0);
+\draw[ink,->] (4.5,0)--(6,0) node[midway,above] {arc};
+\draw[ink,very thick,->] (6,0)--(7.5,0);
+\draw[ink,->] (7.5,0)--(9.5,0) node[midway,above] {off \(Z\)};
+\draw[ink,->] (9.5,0)--(11.3,0) node[midway,above] {\(Q\)};
+\foreach \x/\lab in {0/K,1.5/u,3/w,4.5/p,6/r,7.5/z,9.5/s,11.3/x}{
+  \fill[ink] (\x,0) circle (1.5pt);
+  \node[below=1pt] at (\x,0) {\(\lab\)};
+}
+\end{tikzpicture}
+
+\refstepcounter{figure}\label{fig:entry}
+\small\textbf{Figure~\thefigure.}
+Entering \(K\) above and leaving it below, with thick segments
+along \(Z\). Here \(p\ne s\) and the displayed vertices on each
+line are distinct.
+\end{minipage}
+\end{center}
+
+The initial arc and the suffix to \(p\) gain at least \(n-h\)
+edges over \(Q\). This time the increase in every \(\Lambda g(v)\)
+is at most
+\[
+                  \Lambda(h+E)<n/4+h<n-h.
+\]
+Thus in either case the new lengths preserve \eqref{gr:minimum}
+at every vertex of \(K\). Since \(K\cap Z=\varnothing\), it is strictly
+smaller than \(J\), a contradiction.
+\end{proof}
+
+\subsection{Joining singletons and pairs}
+
+When \eqref{gr:union} is nearly tight, most vertices of \(Z\)
+belong either to \(U\cap U^+\) or to a pair from \(U^+\setminus U\) to
+\(U\setminus U^+\). We describe the degree conditions we will
+obtain and first prove what they let us do. We will use the same
+joining argument again after extending some of the groups outside
+their union in Section~\ref{pk:section}.
+
+\begin{definition}\label{gr:structure}
+For a parameter \(d\to\infty\), consider a set \(K\) of order
+\(2d+o(d)\) partitioned into singleton groups and two-vertex
+groups. Write \(W\) for the set of singleton vertices,
+\(w=|W|\), and let the pairs be
+\[
+  b_i\to a_i\quad(1\le i\le j),\qquad
+  B=\{b_i:1\le i\le j\},\qquad A=\{a_i:1\le i\le j\}.
+\]
+Thus \(w+2j=|K|\). We say the groups satisfy the degree conditions
+if one of the following holds, with all errors uniform.
+\begin{enumerate}
+\item \(w=\Omega(d)\), both minimum degrees in \(W\) are at
+least \(w/2-o(d)\), every \(b\in B\) receives from all but
+\(o(d)\) vertices of \(W\), and every \(a\in A\) has at least
+\(d-o(d)\) children in \(W\cup B\). This allows \(j=0\).
+\item \(W=\varnothing\), \(j=d+o(d)\), every \(a\in A\) sends to
+all but \(o(d)\) vertices of \(B\), and every \(b\in B\) receives
+from all but \(o(d)\) vertices of \(A\).
+\end{enumerate}
+\end{definition}
+
+A \emph{link} from one path to another is an arc from the last
+vertex of the first to the first vertex of the second. We will
+allow the pairs to be matched differently, as happens when we
+extend a family of paths.
+
+\begin{lemma}\label{gr:join}
+Under the conditions of Definition~\ref{gr:structure}, take the
+following collection of pairwise vertex-disjoint paths.
+\begin{enumerate}
+\item In the first case take all but \(o(d)\) vertices of \(W\)
+as singleton \emph{base paths}. Also take any number of single
+arcs from \(B\) to \(A\), with arbitrary matching.
+\item In the second case take \(j-o(d)\) single arcs from \(B\)
+to \(A\) as the \emph{base paths}, again with arbitrary matching.
+\end{enumerate}
+In either case we may include \(o(d)\) additional paths, each
+receiving links from \(\Omega(d)\) base paths and sending links
+to \(\Omega(d)\) base paths, uniformly. Their vertices may lie
+anywhere subject to disjointness. For all sufficiently large terms
+we can join the collection by links into one cycle on exactly its
+vertices. We may allow one formal step within an additional path
+and cut the resulting cycle at that step.
+\end{lemma}
+
+\begin{proof}
+First use only the base and additional paths, treating each path
+as a vertex and its links as arcs. We will make a short cycle
+through the additional vertices, reserving many arcs on it for
+inserting the rest. We need these arcs before we know which
+paths we will insert.
+
+\medskip
+\noindent\emph{Two uses of the same count.}
+Let \(G\) be the digraph on just the \(n=\Omega(d)\) base vertices.
+In the first case \(G\) is oriented and both minimum degrees are
+at least \(n/2-o(n)\). In the second case opposite arcs are
+possible, and both minimum degrees are at least \(n-o(n)\).
+Indeed, in that case the starts of the base paths exhaust \(B\)
+up to \(o(d)\) vertices, and their ends likewise exhaust \(A\).
+In both cases
+the maximum number \(r\) of nonneighbours among the other base
+vertices is \(o(n)\).
+
+For sets \(L,R\subseteq V(G)\) of sizes at least \(n/2-o(n)\)
+there are \(\Omega(n^2)\) arcs from \(L\) to \(R\). In the second
+case each member of \(L\) sends to all but \(o(n)\) members of
+\(R\). In the first case trim both sizes to \(n/2+o(n)\). If
+\(|L\cap R|\ge n/8\), the intersection alone contains at least
+\(\binom{|L\cap R|}{2}-o(n^2)\) arcs. Otherwise at most
+\(n/8+o(n)\) vertices lie outside \(L\cup R\). The arcs from
+\(L\) to \(R\setminus L\) then number at least
+\[
+    |L|\bigl(n/2-o(n)\bigr)-\binom{|L|}{2}
+                        -|L|\bigl(n/8+o(n)\bigr)
+       =n^2/16-o(n^2).
+\]
+Excluding \(o(n)\) vertices as endpoints costs only \(o(n^2)\)
+arcs. Thus for prescribed base vertices we can choose an arc
+\(s\to t\) of \(G\) in \(\Omega(n^2)\) ways for either task
+below, with all neighbourhoods taken in \(G\).
+\[
+ \begin{array}{c|c|c}
+       & (L,R)&\text{arcs required}\\ \hline
+ \text{join }a\text{ to }b &(N^+(a),N^-(b))
+                  & a\to s\to t\to b\\
+ \text{insert a path from }u\text{ to }v &(N^-(u),N^+(v))
+                  & s\to t,\quad s\to u,\quad v\to t
+ \end{array}
+\]
+
+\medskip
+\noindent\emph{Reserving arcs and making the cycle.}
+Choose \(\ell=\lceil\sqrt{n(r+1)}\rceil\) disjoint arcs of \(G\).
+This gives \(\ell=o(n)\) but \(r+\log n=o(\ell)\).
+Use the weight argument before the proof of Lemma~\ref{gr:leave},
+with the second row as a test for each \(u,v\in V(G)\), including
+\(u=v\). Only \(o(n)\) vertices are excluded at each choice, so
+each test succeeds on a fraction bounded below by a common
+positive constant. We can therefore reserve more than \(r+1\)
+successful arcs per test.
+
+Attach a fresh base vertex at each end of every additional path
+using the linear supplies of links. Join the enlarged paths and
+the reserved arcs in any cyclic order, using two fresh base
+vertices per gap by the first row. Each step excludes only
+\(o(n)\) used or reserved vertices. This works also with no
+additional paths.
+
+Cover the unused base vertices by at most \(r+1\) disjoint paths.
+Indeed, greedily colour the graph of nonadjacencies on them with
+\(r+1\) colours. Each colour class has an arc in at least one
+direction between every two vertices. It has a spanning path by
+inserting each new vertex after its last parent on the current
+path, or at the front when it has none.
+
+Assign a different suitable reserved arc to each covering path,
+greedily. For a path from \(u\) to \(v\), replace its assigned arc
+\(s\to t\) by the passage from \(s\) through this path to \(t\).
+The second row ensures both attachments, including for a singleton.
+Expanding the vertices now gives a cycle through all base and
+additional paths.
+
+\medskip
+\noindent\emph{Inserting the other pairs.}
+Only the first case can have arcs from \(B\) to \(A\) still to
+insert. We use only links between consecutive base singletons,
+so each additional path stays intact. All but \(o(d)\) vertices
+of \(W\) are heads of such links, since all but \(o(d)\) are
+base singletons and only \(o(d)\) additional paths interrupt them.
+
+Concatenate the remaining pairs by arcs from the last vertex of one
+path to the first of a different path until no further such join
+is possible. If \(p>0\) paths remain, the last vertex of each
+lies in \(A\) and misses the first vertices of the other \(p-1\)
+paths in \(B\). Thus it has at least
+\[
+              d-o(d)-j+p-1=w/2+p-1-o(d)
+\]
+children in \(W\). The first vertex of its own path receives from
+all but \(o(d)\) vertices of \(W\). Among the displayed children,
+only \(o(d)\) are not heads of eligible links. At most \(o(d)\)
+others have a predecessor failing to send to this first vertex.
+Since \(w=\Omega(d)\), at least \(p\) links permit insertion of
+this particular path. Choose distinct links greedily and insert
+all paths together. Even adjacent links can be replaced this way,
+as their shared endpoint stays in place.
+\end{proof}
+
+\subsection{Groups from the path bound}
+
+\begin{proposition}\label{gr:groups}
+Let \(d\to\infty\), and let \(D\) be a strong oriented graph of
+minimum outdegree at least \(d-o(d)\). Suppose that for some
+vertex \(x\) every path ending at \(x\) has order at most
+\(2d+o(d)\). On a subsequence there is a set \(K\) of vertices
+with groups satisfying Definition~\ref{gr:structure}.
+
+For any set with these degree conditions, even after removing
+\(o(d)\) whole groups, the following hold for all sufficiently
+large terms. Use \(K\) for the remaining set.
+\begin{enumerate}
+\item There is a spanning cycle in \(D[K]\).
+\item For any two vertices in distinct groups there is a path in
+\(D[K]\) of order at least \(|K|-2\) between them in the specified
+direction. This holds also from \(a_i\) to \(b_i\) within each pair.
+\item Each \(b_i\) has parents in \(\Omega(d)\) distinct groups.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Take an integer outdegree lower bound \(k=d-o(d)\). Apply
+Lemma~\ref{gr:search} with \(\delta\) tending to zero sufficiently
+slowly, since \(2d+o(d)\le 3k\) eventually. More explicitly, for
+each fixed \(\delta=1/i\), \(i\ge100\), the lemma applies beyond a
+finite term. Increase \(i\) successively after these thresholds.
+We obtain \(Z,U\) with at least \(d-o(d)\) children in \(U^+\)
+per vertex of \(U\). Initially put
+\[
+ W=U\cap U^+,\qquad A=U\setminus U^+,\qquad B=U^+\setminus U .
+\]
+The overlap count \eqref{gr:union} gives
+\[
+     2d-o(d)\le |U\cup U^+|\le |Z|\le 2d+o(d).
+\]
+Close \(Z\) formally by a link from \(x\) to its first vertex.
+This leaves \(U^+\) unchanged since \(x\notin U\). In the cyclic
+order every run outside \(U\) starts in \(B\) and is followed
+by a vertex of \(A\). These runs together with their following
+vertices of \(A\) are disjoint and cover everything except \(W\).
+
+Discard runs of order greater than one together with their following
+vertices of \(A\). A run of order \(\ell\ge2\) costs \(\ell+1\) vertices,
+of which \(\ell-1\) lie outside \(U\cup U^+\). Since
+\(\ell+1\le3(\ell-1)\),
+we lose only \(o(d)\) vertices.
+Discard also the pair containing the formal link if it remains.
+We are left with \(W\) and genuine pairs \(b_i\to a_i\). Restrict
+\(A,B\) to these pairs. Every vertex of \(W\cup A\) still has at
+least \(d-o(d)\) children in \(W\cup B\).
+
+Write \(w=|W|\) and \(j\) for the number of remaining pairs, so
+\(w+2j=2d+o(d)\). Pass to a subsequence on which \(w/d\) converges.
+If its limit is zero, discard \(W\). Then \(j=d+o(d)\) and each
+\(a\in A\) sends to all but \(o(d)\) vertices of \(B\). The total
+number of missing arcs from \(A\) to \(B\) is \(o(d^2)\).
+Discard \(o(d)\) pairs to obtain the uniform parent condition
+as well. Indeed, if the total is at most
+\(\eta d^2\) for some \(\eta=o(1)\), \(\eta>0\), there are at most
+\(\sqrt\eta\,d\) vertices of \(B\) with more than
+\(\sqrt\eta\,d\) missing parents.
+
+Otherwise \(w=\Omega(d)\). Each vertex in \(W\) has at least
+\(d-j-o(d)=w/2-o(d)\) children there. Hence the number of internal
+arcs is \(w^2/2-o(d^2)\). Each internal indegree is at most
+\(w/2+o(d)\) by orientation, so the sum of the deficits from this
+common upper bound is \(o(d^2)\). Also, the arcs from \(W\) to
+\(W\cup B\) number at least \(w(d-o(d))\), and at most
+\(\binom w2\) are internal. Thus only \(o(d^2)\) arcs from \(W\)
+to \(B\) are missing. As before, discard \(o(d)\) vertices of
+\(W\) and \(o(d)\) pairs to obtain the uniform lower bounds on
+parents. All the outdegree estimates persist, including those
+for \(A\).
+
+The two sets of conditions persist under any further deletion of
+\(o(d)\) whole groups. The parent assertion for \(b_i\) follows
+directly from either condition.
+
+For the spanning cycle apply Lemma~\ref{gr:join} to the original
+groups on the remaining set, with no additional paths. Cutting
+this cycle at \(b_i\to a_i\) gives a spanning path from \(a_i\)
+to \(b_i\).
+
+For prescribed ends \(u,v\) in different groups, reserve these
+two groups, viewing each as a path. Make one additional path
+by following the prefix of the group of \(v\) through \(v\),
+taking a formal step \(v\to u\), then following the suffix of
+the group of \(u\) starting at \(u\). Its first vertex lies
+in \(W\cup B\) and its last in \(W\cup A\).
+
+With \(w=\Omega(d)\), the first vertex has \(\Omega(d)\) parents
+among the remaining base singletons in \(W\). The last has
+\(\Omega(d)\) children there, since even a vertex in \(A\) has
+at least \(d-j-o(d)=w/2-o(d)\) children in \(W\). With
+\(W=\varnothing\), the ends are in \(B,A\) respectively, so
+all but \(o(d)\) remaining pairs give links in each required
+direction. Apply Lemma~\ref{gr:join} to the unreserved groups
+and this additional path. Cutting at \(v\to u\) gives the desired
+path. At most one vertex of each reserved group was omitted.
+\end{proof}

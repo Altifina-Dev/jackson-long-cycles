@@ -1,0 +1,303 @@
+\section{Paths from a root with unequal indegrees}\label{sec:rooted}
+
+A small indegree can obstruct a long path from a specified root.
+Here a small indegree also tells us that every path back to the root
+from that vertex is short. We use this information when we delete a
+path. If a surviving vertex loses many parents on it, we can prepend
+a long piece of the deleted path to any return from that vertex.
+
+\begin{lemma}\label{lem:constant}
+Let \(G\) be a strong oriented graph on at least two vertices,
+let \(r\in V(G)\), and let \(\lambda(v)\) be the largest order of
+a path from \(v\) to \(r\). If \(D\) is a positive integer and
+\[
+             d^-(v)\ge\min\{D,\lambda(v)\}\qquad(v\ne r),
+\]
+then the largest order \(H(r)\) of a path starting at \(r\) is at least
+\(2D-o(D)\) as \(D\to\infty\), uniformly in \(G,r\).
+\end{lemma}
+
+We minimize a counterexample over a range of degrees. The main
+comparison uses a smaller strong set and restores one missing
+parent as a new root. Lowering the degree by one requires two
+extra vertices on the way from the old root to the new one.
+
+In the minimum we keep just one parent \(x\) of \(r\) and two
+parents of \(x\). We can change these two parents, replacing a
+route through a discarded region by a single arc into \(x\).
+We want to keep the arcs out of \(x\) even if this creates a
+pair of opposite arcs. This explains the exception to orientation
+below.
+
+The first change of parents will show that deleting \(r,x\)
+leaves a strong graph \(F\). Write \(y,z\) for the parents of
+\(x\). In a source \(B\) of \(F-y\) we shall find one path
+visiting every vertex that sends out of \(B\) in \(F\). It will
+bound the number of parents of \(y\) in \(B\). A second change
+of parents will force two disjoint paths outside \(B\). Putting
+these paths together gives a return to \(r\) too long for the
+indegree of its first vertex.
+
+\subsection{Comparison with a smaller rooted graph}
+
+By Lemma~\ref{gr:search}, for each positive integer \(n\) we may
+choose \(C=C(n)\ge100\), with \(C(n)=o(n)\), so that in a strong
+oriented graph of minimum indegree at least \(t\), every vertex
+starts a path of order at least \(2t-C\), for all \(1\le t\le n\).
+Indeed take the maximum of \(100\) and the errors up to \(n\).
+The errors on any fixed initial range are bounded, and for all
+larger \(t\) they are at most \(\epsilon t\) once that range is
+chosen for \(\epsilon>0\).
+
+Fix \(n\). For \(2\le D\le n\) consider strong directed graphs
+satisfying the indegree hypothesis of Lemma~\ref{lem:constant}.
+Write \(d(v)=d^-(v)\). We require the following form.
+\begin{itemize}
+\item The only parent of \(r\) is \(x\), and \(r\) does not send
+to \(x\). The vertex \(x\) has exactly two parents.
+\item The graph has no loops or repeated arcs. Opposite arcs are
+permitted only between \(x\) and a vertex \(q\) with \(d(q)\ge4\).
+\end{itemize}
+
+Any oriented graph in the lemma at \(D\ge2\) can be put in this
+form without increasing its order or \(H(r)\). Choose any parent
+\(x\) of \(r\) and keep only \(x\to r\) entering \(r\). Keep two
+arcs into \(x\), including the last step of a fixed path from \(r\)
+to \(x\). Two are available by the indegree hypothesis, and two
+suffice since every path from \(x\) to \(r\) now has order two.
+The root still reaches every vertex, since a path through \(x\)
+can use the fixed prefix, erasing repetitions if needed.
+Keep just the ancestors of \(r\). They lose no further parents
+and are all reached from \(r\) within this set, so the resulting
+graph is strong. The two retained parents of \(x\) belong to it,
+and no path order to \(r\) has increased. We may therefore use
+a smaller \emph{oriented} graph in a comparison without first
+specifying its root's only parent.
+
+Suppose some graph in this class satisfies
+\begin{equation}\label{rt:short}
+                       H(r)\le2D-C-40 .
+\end{equation}
+Choose such a graph \(G\) of smallest order over the indicated
+degrees, then with the fewest arcs at that order and degree.
+In particular \(D>60\).
+A smaller graph at \(D-j\), \(0\le j\le3\), contradicts the choice
+if each path from its root gives a path from \(r\) gaining at least
+\(2j\) vertices. Indeed its upper bound will then be
+\(2(D-j)-C-40\).
+
+Put \(F=G-\{r,x\}\). It is oriented and contains the two parents
+of \(x\). Every nonempty induced subgraph of \(F\) has a vertex
+with at most \(D-20\) internal parents. Otherwise enter a source
+component of that subgraph from \(r\) at first contact and continue
+there on at least \(2(D-19)-C\) vertices, contrary to \eqref{rt:short}.
+
+Every vertex of \(F\) has at least three parents, since a path
+from it to \(r\) ends via \(x\).
+
+\paragraph{Restoring a missing parent.}
+Let \(J\subseteq F\) be strong, let \(u\in J\) and let \(l(v)\)
+be the largest order of a path from \(v\) to \(u\) in \(J\).
+Take a set \(A\) outside \(J\) and let \(T\) consist of all
+vertices of \(J\) with a parent in \(A\). Suppose \(T\ne\varnothing\).
+For \(0\le j\le3\), suppose each member of \(A\) sending into
+\(J\) can be reached from \(r\) outside \(J\) with at least
+\(2j\) vertices before it. We obtain a contradiction if
+\begin{equation}\label{rt:restore}
+ d^-_J(v)+\mathbf1_{v\in T}\ge\min\{D-j,l(v)+1\}
+ \quad(v\in J-u),\qquad d^-_J(u)\ge2 .
+\end{equation}
+
+Indeed, represent all of \(A\) by a single new root with sole
+parent \(u\) and children \(T-\{u\}\). Thus a first child gains just one
+parent even if it receives from several members of \(A\).
+If \(T-\{u\}\ne\varnothing\), the graph is strong, oriented and
+smaller than \(G\). A path to the root has order at most
+\(l(v)+1\) from \(v\), in particular two from \(u\).
+A path from the root lifts by replacing it with the prefix to
+a parent in \(A\) of the chosen first child. The prefix may
+depend on the child and gains at least \(2j\) vertices. For
+the singleton root use any such prefix. If \(T=\{u\}\), simply
+root \(J\) at \(u\) and prepend the prefix to a parent of \(u\)
+in \(A\). The internal degree at \(u\) ensures that \(J\) is
+nontrivial. Both comparisons contradict minimality at \(D-j\).
+
+\paragraph{A source with few exterior parents.}
+Keep the strong set \(J\subseteq F\), \(u\in J\) and \(l\)
+as above. Suppose \(u\) has a path to \(x\) avoiding \(r\)
+and meeting \(J\) only in \(u\). Suppose all exterior parents of \(J\)
+belong to \(\{x\}\cup A\), where \(A\) now consists of at most
+two vertices outside \(J\cup\{x\}\). Assume each member of \(A\)
+sending into \(J\) is reachable from \(r\) outside \(J\).
+For any \(v\in J\) with two parents in \(A\) assume
+\begin{equation}\label{rt:common}
+ d(v)\ge l(v)+3,\qquad
+ d(v)\ge5\ \text{ if } v=u\text{ and }x\to u .
+\end{equation}
+Then \(x\) sends into \(J\) and every path from \(r\) to \(x\)
+meets \(J\). Moreover, if \(A=\{a\}\) and \(a\) sends into \(J\),
+any path from \(r\) to \(a\) missing \(J\) has at most one
+vertex before \(a\).
+
+To see this, every path in \(J\) ending at \(u\) extends
+through \(x\) to \(r\). Thus
+\(d(v)\ge\min\{D,l(v)+2\}\). At \(u\) at least two parents
+are internal. Indeed \(d(u)\ge3\), and if \(x\to u\) then
+\(d(u)\ge4\), either by a departure of at least two edges to
+\(x\) or by the opposite pair rule. Two parents in \(A\)
+increase the required bounds to four and five respectively,
+as supplied by \eqref{rt:common}.
+It remains to check the inequalities at \(v\ne u\).
+
+If \(x\) misses \(J\), restore \(A\) at degree \(D\) by
+\eqref{rt:restore}. There is an entrance by strength of \(G\).
+Only a vertex with two parents in \(A\) loses one, covered by
+\eqref{rt:common}. Thus \(x\) sends into \(J\). A path from
+\(r\) to \(x\) missing \(J\) would have at least two vertices
+before \(x\), since \(r\) misses \(x\). Restore \(x\) alone
+at \(D-1\). Losing one parent is covered by the extension
+through \(x,r\), and losing two by \eqref{rt:common}.
+Finally, when \(A=\{a\}\), restoring \(a\) alone at \(D-1\)
+costs at most the parent \(x\) and gives the last assertion.
+
+\subsection{The neighbours of the root}
+
+One application will recur. Let \(a,t\) be the two parents of
+\(x\). Choose a source \(J\) among the ancestors of \(t\) in
+\(F-a\), with a last departure from \(u\in J\) through \(F-a\) to
+\(t\) and then \(x\). Here \(u=t\) is allowed.
+Suppose a path from \(r\) to \(a\) misses both \(J\) and \(x\).
+Then
+\emph{some common child of \(r,a\) in \(J\) violates
+\eqref{rt:common}}. Indeed the only possible exterior parents
+are \(x,r,a\). The source comparison with \(A=\{r,a\}\)
+would forbid appending \(x\) to the given path since the
+result would still miss \(J\).
+
+\paragraph{Access after one deletion.}
+We claim that deleting any \(a\ne r\) leaves every surviving
+vertex reachable from \(r\). Otherwise take a source \(I\) among
+the unreached vertices. Its only possible exterior parent is
+\(a\), which sends into \(I\). Every path from \(r\) to \(a\)
+misses all the unreached vertices.
+
+If \(x\notin I\), choose a last departure from \(I\) on a path
+to \(x\) avoiding \(r\). The source comparison with
+\(A=\{a\}\setminus\{x\}\) forces \(x\) to send into \(I\)
+and every path from \(r\) to \(x\) to meet it. The first
+condition forces \(a=x\), contradicting the second.
+
+Thus \(x\in I\). If \(a\to x\), the other parent \(t\) of \(x\)
+lies in \(I\). All its ancestors in \(F-a\) are unreached as
+well. In the application just described the source \(J\) therefore
+has no child of \(r\). Yet every path from \(r\) to \(a\)
+misses both \(J\) and the unreached \(x\), a contradiction.
+
+If \(a\) misses \(x\), keep \(I\) and \(a\), rooted at \(a\).
+Replace all arcs into \(a\) by \(x\to a\), adding that arc if
+necessary. The graph is strong since \(a\) enters \(I\).
+All parents in \(G\) of vertices of \(I\) are retained, including
+the two parents of \(x\), and the restriction on opposite arcs
+persists. Paths to \(a\) lift by ending with \(x\to r\) instead.
+Paths from \(a\) lift by prepending a path from \(r\) to \(a\).
+This gives a smaller graph at \(D\), proving access.
+
+\paragraph{Exact degrees.}
+In the chosen graph
+\begin{equation}\label{rt:exact}
+                  d(v)=\min\{D,\lambda(v)\}\qquad(v\ne r).
+\end{equation}
+This holds at \(x\) by construction. At a vertex in \(F\) with
+strict surplus delete an arc entering it from a tail other than
+\(r\). If the vertex forms an opposite pair with \(x\), delete
+the arc from \(x\) so that the extra degree requirement disappears.
+The head is still reached by avoiding the tail. Hence all vertices
+are still reached by replacing a prefix if necessary. Keep the
+ancestors of \(r\). This contradicts minimality, since the two
+parents of \(x\) remain and no path order to \(r\) increases.
+
+We will need the equality case at degree four. If \(x,q\) send both
+ways and \(d(q)=4\), then \(q\) sends to the other parent \(t\)
+of \(x\). Indeed \eqref{rt:exact} supplies a path of order four
+from \(q\) to \(r\), necessarily \(q,t,x,r\).
+
+\paragraph{The children of \(r\).}
+Put \(R=N^+(r)\subseteq F\). Every member of \(R\) has indegree
+\(D\) and sends to another member of \(R\).
+To prove both assertions suppose either that \(a\in R\) minimizes
+the indegree on \(R\) at \(k<D\), or that \(a\in R\) has no child
+there. A common child of \(r,a\) is possible only in the first
+case, and then has at least \(k\) parents.
+
+If \(a\) misses \(x\), delete \(a\) and make all its children
+children of \(r\). Every surviving vertex is still reached from
+\(r\) by access. Paths from \(r\) lift by inserting \(a\) where
+needed, and paths to \(r\) use no new arc. Only a common child
+can lose a parent. Its paths to \(r\) now have order at most
+\(k-1\), by prepending \(a\). Such a child cannot be a vertex
+\(q\) of degree four in an opposite pair with \(x\). Otherwise
+we could prepend \(a\) to \(q,t,x,r\), since \(a\) differs from
+the other parent \(t\) of \(x\), giving \(k\ge5>d(q)\).
+Restricting to the ancestors of \(r\) gives a contradiction.
+
+If \(a\to x\), take the source \(J\) leading to the other parent
+\(t\) as above. The path \(r,a\) misses \(J\). But every
+common child \(v\) in \(J\) satisfies \eqref{rt:common}.
+Indeed, prepend \(a\) to a longest path from \(v\) to \(u\)
+and extend it through \(t,x,r\), using \(t\) just once if
+\(u=t\). This gives
+\[
+             d(v)\ge k=\lambda(a)\ge l(v)+3 .
+\]
+If \(v=u\) and \(x\to u\), a departure of at least two
+edges gives \(k\ge5\). For a single edge we have \(u=t\).
+Now \(d(t)\ge4\), and equality would give \(t\to a\) by
+the degree-four consequence of \eqref{rt:exact}, contrary
+to \(a\to t\). This proves both assertions about \(R\).
+In particular \(R\) contains a cycle of order at least three.
+
+\paragraph{The two parents of \(x\).}
+Choose \(z\) minimizing \(d\) on \(F\), at \(c\le D-18\) by the
+internal degree bound. Then \(z\to x\). Otherwise delete \(z\)
+and keep the ancestors of \(r\). In \(G-z\) the root still
+reaches every retained ancestor and both parents of \(x\) survive.
+Each remaining child of \(z\) has at least \(c-1\)
+parents and all its paths to \(r\) have order at most \(c-1\)
+by prepending \(z\). A loss at a vertex \(q\) of degree four
+in an opposite pair with \(x\) would give \(z,q,t,x,r\) as
+before, contradicting \(c\le d(q)\). Thus we would have a
+smaller graph. Write \(y\) for the other parent of \(x\).
+
+\paragraph{Strength of \(F\).}
+Let \(S\) be a source of \(F\). It meets \(R\) by access
+after deleting \(x\). Choose a last departure from \(S\)
+toward \(x\) avoiding \(r\). By the source comparison with
+\(A=\{r\}\), every path from \(r\) to \(x\) meets \(S\).
+Hence \(R\subseteq S\), since a child of \(r\) outside \(S\)
+could reach \(x\) without entering \(S\).
+
+Suppose \(I=F-S\) is nonempty. Every vertex of \(I\) reaches
+\(x\) using only \(I\) before \(x\), since no arc goes from
+\(I\) to \(S\). At least two vertices of \(S\) send into \(I\).
+Indeed at least one does by access after deleting \(x\).
+If there is just one, say \(q\), take a source \(J\) of \(I\).
+It too receives from \(q\) by access after deleting \(x\),
+and only \(q,x\) can be exterior parents. The source comparison
+with \(A=\{q\}\) applies using a last departure toward \(x\).
+But we can reach \(q\) inside \(S\) from a member of \(R\)
+different from \(q\). Prepending \(r\) gives two or more
+vertices before \(q\), a contradiction.
+
+Take two distinct senders \(q_1,q_2\) of \(S\) into \(I\).
+Keep \(S,r,x\), with all previous arcs except those entering
+\(x\). Give \(x\) precisely the two parents \(q_1,q_2\).
+This graph is strong since \(r\) enters \(S\), and \(S\) reaches
+\(x\), which sends to \(r\). Every vertex of \(S\) retains all
+its parents. Both senders have degree at least four by their old
+departures through \(I,x,r\), so opposite pairs at \(x\) are
+allowed. Paths from or to \(r\) lift by expanding the one
+possible step into \(x\) through \(I\). At \(x\) the order to
+\(r\) is two. This smaller graph contradicts minimality.
+Hence \(F\) is strong, as claimed. In particular
+\(c\ge4\), by going from \(z\) to \(y\) in \(F\) and appending
+\(x,r\).
