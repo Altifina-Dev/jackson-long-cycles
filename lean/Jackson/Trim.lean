@@ -25,7 +25,7 @@ theorem retain (h : GroupProfile G K H B s k e) (gap : 2*e + 20 ≤ E)
   have sub := keep_sub h.base R
   refine ⟨keep h.base R,(card_le_card sub).trans h.cap,by omega,?_,?_⟩
   · intro a ha
-    have := keep_floor h.base h.floor R a ha
+    have := keep_capacity h.base h.floor R a ha
     omega
   rcases h.kind with ⟨eq,heads,_⟩ | ⟨many,heads,mid⟩
   · refine Or.inl ⟨by rw [eq],?_,large⟩
@@ -57,12 +57,13 @@ theorem retain (h : GroupProfile G K H B s k e) (gap : 2*e + 20 ≤ E)
       have := keep_in G w (show (H \ B) \ R ⊆ H \ B from sdiff_subset)
       omega
 
-theorem prune_mixed (base : Packing.Base G K H B s) (ho : Oriented G)
+theorem prune_mixed_size (base : Packing.Base G K H B s) (ho : Oriented G)
     (floor : ∀ a ∈ K \ B, k ≤ (outNeighbors G H a).card + e)
     (cap : K.card ≤ 2*k) (size : 2*k ≤ K.card + e)
     (ht : 0 < t) (et : e ≤ t) (small : 8*k*e ≤ t*t)
     (wide : 10^18*t ≤ (H \ B).card) :
-    ∃ U ⊆ K, ∃ H' B', Stable G U H' B' s k (40*t) := by
+    ∃ U ⊆ K, ∃ H' B', Stable G U H' B' s k (40*t) ∧
+      (H \ B).card ≤ (H' \ B').card + 2*t := by
   have := card_le_card ((show H \ B ⊆ H from sdiff_subset).trans base.starts)
   obtain ⟨R,_,sz,heads,mid⟩ := singles base ho floor cap ht small
   have ks := keep_sub base R
@@ -70,10 +71,11 @@ theorem prune_mixed (base : Packing.Base G K H B s) (ho : Oriented G)
   have := card_sdiff_add_card_inter (H \ B) R
   have := card_le_card (show (H \ B) ∩ R ⊆ R from inter_subset_right)
   refine ⟨_,ks,H \ R,B \ R,retain (e := 6*t) ?_ (by omega) (by omega)
-    (fun _ => by rw [keep_W]; omega)⟩
+    (fun _ => by rw [keep_W]; omega),by rw [keep_W]; omega⟩
   refine ⟨keep base R,(card_le_card ks).trans cap,by omega,?_,Or.inr ?_⟩
   · intro a ha
     have := keep_floor base floor R a ha
+    have := capacity_ge G (H \ R) (B \ R) a
     omega
   rw [keep_W]
   refine ⟨by omega,?_,?_⟩
@@ -86,12 +88,21 @@ theorem prune_mixed (base : Packing.Base G K H B s) (ho : Oriented G)
     have := keep_in G w (show (H \ B) \ R ⊆ H \ B from sdiff_subset)
     omega
 
-theorem prune_small (base : Packing.Base G K H B s)
+theorem prune_mixed (base : Packing.Base G K H B s) (ho : Oriented G)
+    (floor : ∀ a ∈ K \ B, k ≤ (outNeighbors G H a).card + e)
+    (cap : K.card ≤ 2*k) (size : 2*k ≤ K.card + e)
+    (ht : 0 < t) (et : e ≤ t) (small : 8*k*e ≤ t*t)
+    (wide : 10^18*t ≤ (H \ B).card) :
+    ∃ U ⊆ K, ∃ H' B', Stable G U H' B' s k (40*t) := by
+  obtain ⟨U,sub,X,Y,st,_⟩ := prune_mixed_size base ho floor cap size ht et small wide
+  exact ⟨U,sub,X,Y,st⟩
+
+theorem prune_small_size (base : Packing.Base G K H B s)
     (floor : ∀ a ∈ K \ B, k ≤ (outNeighbors G H a).card + e)
     (cap : K.card ≤ 2*k) (size : 2*k ≤ K.card + e)
     (ht : 0 < t) (et : e + 2*(H \ B).card ≤ t) (small : k*(e+2*(H \ B).card) ≤ t*t)
     (large : 10^18*t ≤ k) :
-    ∃ U ⊆ K, ∃ H' B', Stable G U H' B' s k (40*t) := by
+    ∃ U ⊆ K, ∃ H' B', Stable G U H' B' s k (40*t) ∧ H' = B' := by
   let R := H \ B
   have eq : H \ R = B := by
     ext x
@@ -107,7 +118,16 @@ theorem prune_small (base : Packing.Base G K H B s)
   obtain ⟨U,us,B',g⟩ := prune_pairs b (e := e+2*R.card)
     (fun a ha => by have := f a ha; omega) ((card_le_card sub).trans cap) (by omega)
     ht small (E := 3*t) (by unfold R; omega) (by omega)
-  exact ⟨U,us.trans sub,B',B',retain g (by omega) (by omega) (fun ne => (ne rfl).elim)⟩
+  exact ⟨U,us.trans sub,B',B',retain g (by omega) (by omega) (fun ne => (ne rfl).elim),rfl⟩
+
+theorem prune_small (base : Packing.Base G K H B s)
+    (floor : ∀ a ∈ K \ B, k ≤ (outNeighbors G H a).card + e)
+    (cap : K.card ≤ 2*k) (size : 2*k ≤ K.card + e)
+    (ht : 0 < t) (et : e + 2*(H \ B).card ≤ t) (small : k*(e+2*(H \ B).card) ≤ t*t)
+    (large : 10^18*t ≤ k) :
+    ∃ U ⊆ K, ∃ H' B', Stable G U H' B' s k (40*t) := by
+  obtain ⟨U,sub,X,Y,st,_⟩ := prune_small_size base floor cap size ht et small large
+  exact ⟨U,sub,X,Y,st⟩
 
 theorem clean (base : Packing.Base G K H B s) (ho : Oriented G)
     (floor : ∀ a ∈ K \ B, k ≤ (outNeighbors G H a).card + e)

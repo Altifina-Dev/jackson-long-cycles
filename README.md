@@ -16,7 +16,9 @@ Now take any number of copies and identify one vertex from each copy to make a s
 
 **Theorem 1 in the draft.** For every sufficiently large integer $d$, every strongly connected oriented graph in which each vertex has at least $d$ incoming and at least $d$ outgoing arcs contains a directed cycle on at least $2d+1$ vertices.
 
-**Lean verifies the complete proof of the paper’s main result.** Theorem 1 is the conclusion of the entire argument in Sections 2–6. The [Lean formalization](lean/README.md) proves every step needed to get from the graph hypotheses to the cycle bound, with no remaining proof obligations. The conjecture for all positive degrees remains open.
+**The Lean formalization covers the full 39-page manuscript.** The [proof map](lean/README.md) follows all six sections, including the sharpness examples, the auxiliary results in their general forms and the proof of Theorem 1. It links all 19 numbered items and 23 numbered displays to the Lean sources. The conjecture for all positive degrees remains open.
+
+See the [main theorem](lean/Jackson.lean) for the graph hypotheses and cycle bound, and the [verification record](lean/VERIFICATION.md) for the build, axiom audit and kernel replay.
 
 ## Reading the proof
 

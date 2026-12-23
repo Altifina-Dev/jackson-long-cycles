@@ -82,6 +82,36 @@ theorem keep_in (G : V → V → Prop) (a : V) (sub : A ⊆ W) :
   have := card_sdiff_add_card_eq_card sub
   omega
 
+theorem keep_capacity (base : Packing.Base G K H B s)
+    (floor : ∀ a ∈ K \ B, k ≤ capacity G H B a + e) (R : Finset V) :
+    ∀ a ∈ kept H B R s \ (B \ R),
+      k ≤ capacity G (H \ R) (B \ R) a + e + 2*R.card := by
+  intro a ha
+  obtain ⟨hak,han⟩ := mem_sdiff.mp ha
+  have haK := keep_sub base R hak
+  by_cases hm : a ∈ H \ R
+  · obtain ⟨hh,hn⟩ := mem_sdiff.mp hm
+    have old := floor a (mem_sdiff.mpr ⟨haK,fun ab => han (mem_sdiff.mpr ⟨ab,hn⟩)⟩)
+    rw [capacity,ite_eq_left hh] at old
+    rw [capacity,ite_eq_left hm,keep_W]
+    have := keep_in (flip G) a (show (H \ B) \ R ⊆ H \ B from sdiff_subset)
+    change (outNeighbors G (H \ B) a).card + _ ≤
+      (outNeighbors G ((H \ B) \ R) a).card + _ at this
+    have := card_sdiff_add_card_inter B R
+    have := card_sdiff_add_card_inter (H \ B) R
+    have := card_le_card (show B ∩ R ⊆ R from inter_subset_right)
+    have := card_le_card (show (H \ B) ∩ R ⊆ R from inter_subset_right)
+    omega
+  have hn := (mem_sdiff.mp (keep_A base R (mem_sdiff.mpr ⟨hak,hm⟩))).2
+  have old := floor a (mem_sdiff.mpr ⟨haK,fun ab => hn (base.paired ab)⟩)
+  rw [capacity,ite_eq_right hn] at old
+  rw [capacity,ite_eq_right hm]
+  have := keep_in (flip G) a (show H \ R ⊆ H from sdiff_subset)
+  change (outNeighbors G H a).card + _ ≤ (outNeighbors G (H \ R) a).card + _ at this
+  have := card_sdiff_add_card_inter H R
+  have := card_le_card (show H ∩ R ⊆ R from inter_subset_right)
+  omega
+
 theorem pair_only (base : Packing.Base G K B B s)
     (floor : ∀ a ∈ K \ B, k ≤ (outNeighbors G B a).card + e)
     (cap : K.card ≤ 2*k) (ht : 0 < t) (small : k*e ≤ t*t) :
@@ -115,6 +145,7 @@ theorem prune_pairs (base : Packing.Base G K B B s)
   refine ⟨_,ks,B \ R,base',ksz.trans cap,by omega,?_,Or.inl ⟨rfl,?_,large⟩⟩
   · intro a ha
     have := keep_floor base floor R a ha
+    have := capacity_ge G (B \ R) (B \ R) a
     omega
   · intro b hb
     have := good b (mem_sdiff.mp hb).1 (mem_sdiff.mp hb).2

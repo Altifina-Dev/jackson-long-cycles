@@ -1,7 +1,12 @@
-import Jackson.Conclusion
-import Jackson.CompleteGroups
-import Jackson.Search
-import Jackson.RootedFinish
+import Jackson.Conventions
+import Jackson.Example
+import Jackson.ExactGrid
+import Jackson.Asymptotics
+import Jackson.ExactMenger
+import Jackson.ExactRootedLoss
+import Jackson.ExactRows
+import Jackson.ExactSearchEstimates
+import Jackson.Paper39
 import Mathlib.Data.Fintype.Basic
 
 /-!
@@ -16,7 +21,7 @@ universe u
 
 /-- Theorem 1 of the 17 December manuscript. -/
 theorem jackson_large : JacksonLarge.{u} :=
-  of_remaining_inputs successor_search complete_groups exclude_rooted
+  paper39
 
 /-- The finite-type version with all graph hypotheses explicit. -/
 theorem jackson_finite :
