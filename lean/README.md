@@ -1,6 +1,8 @@
-# Lean proof of Theorem 1
+# Complete Lean formalization of the paper’s main proof
 
-[Jackson.lean](Jackson.lean) proves Theorem 1 of the [manuscript](../manuscript/jackson.pdf). For all sufficiently large $d$, every finite nonempty strongly connected oriented graph with indegree and outdegree at least $d$ at each vertex contains a directed cycle on at least $2d+1$ vertices. The same threshold works for every graph order. The proof gives no numerical threshold and leaves the conjecture for all positive degrees open.
+**Theorem 1 is the main result of the [manuscript](../manuscript/jackson.pdf).** Lean verifies its complete proof across Sections 2–6, from the graph hypotheses to the final cycle. [Jackson.lean](Jackson.lean) combines the proofs of all required lemmas. No proof obligations remain.
+
+For all sufficiently large $d$, every finite nonempty strongly connected oriented graph with indegree and outdegree at least $d$ at each vertex contains a directed cycle on at least $2d+1$ vertices. The same threshold works for every graph order. The proof gives no numerical threshold and leaves the conjecture for all positive degrees open.
 
 ## Check the proof
 
@@ -32,4 +34,8 @@ The underlying theorem, `Jackson.jackson_large`, works on a finite set of vertic
 | §5. Paths from a root | [Rooted comparison](Jackson/RootedProfile.lean), [Prescribed paths](Jackson/Prescribe.lean), [Two disjoint paths](Jackson/TwoPaths.lean), [Contradiction](Jackson/RootedFinish.lean) |
 | §6. Closing the cycle | [Packing](Jackson/Packing.lean), [Joining](Jackson/JoinProfile.lean), [Final cycle](Jackson/Finish.lean) |
 
-The final step in [Jackson.lean](Jackson.lean) supplies the three inputs of `of_remaining_inputs` with the proofs `successor_search`, `complete_groups` and `exclude_rooted`. Some intermediate statements use only the generality needed for Theorem 1. For example, [Groups.lean](Jackson/Groups.lean) allows the removal of one group followed by the groups of up to four exceptional vertices. The separate sharpness examples are outside the formalization.
+The final step in [Jackson.lean](Jackson.lean) supplies the three inputs of `of_remaining_inputs` with the proofs `successor_search`, `complete_groups` and `exclude_rooted`.
+
+## Scope
+
+The formalization proves some auxiliary lemmas in the precise form needed for the main result. For example, [Groups.lean](Jackson/Groups.lean) allows the removal of one group followed by the groups of up to four exceptional vertices. The introduction’s sharpness examples and literature discussion are separate from the proof and remain in the manuscript.
