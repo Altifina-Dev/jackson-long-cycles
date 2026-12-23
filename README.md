@@ -4,7 +4,7 @@
 
 Research draft · 17 December 2026 · 39 pages
 
-[Read the paper](manuscript/jackson.pdf) · [LaTeX source](manuscript/jackson.tex) · [Citation](CITATION.cff)
+[Read the paper](manuscript/jackson.pdf) · [LaTeX source](manuscript/jackson.tex) · [Lean proof of Theorem 1](lean/README.md) · [Citation](CITATION.cff)
 
 Arrange $2d+1$ vertices in a circle. Draw an arrow from each vertex to each of the next $d$ vertices. Every vertex now has $d$ arrows coming in and $d$ going out. The circle itself is a directed cycle through all $2d+1$ vertices.
 
