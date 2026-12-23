@@ -4,7 +4,7 @@
 
 Research draft · 17 December 2026 · 39 pages
 
-[Read the paper](manuscript/jackson.pdf) · [LaTeX source](manuscript/jackson.tex) · [Citation](CITATION.cff)
+[Read the paper](manuscript/jackson.pdf) · [LaTeX source](manuscript/jackson.tex) · [Complete Lean proof](lean/README.md) · [Citation](CITATION.cff)
 
 Arrange $2d+1$ vertices in a circle. Draw an arrow from each vertex to each of the next $d$ vertices. Every vertex now has $d$ arrows coming in and $d$ going out. The circle itself is a directed cycle through all $2d+1$ vertices.
 
@@ -15,6 +15,8 @@ Now take any number of copies and identify one vertex from each copy to make a s
 [Jackson's conjecture](https://doi.org/10.1002/jgt.3190050204) asks whether those same lower bounds on the two degrees always guarantee a cycle on at least $2d+1$ vertices in a finite strongly connected oriented graph. An oriented graph has no loops, repeated arcs or pairs of opposite arcs.
 
 **Theorem 1 in the draft.** For every sufficiently large integer $d$, every strongly connected oriented graph in which each vertex has at least $d$ incoming and at least $d$ outgoing arcs contains a directed cycle on at least $2d+1$ vertices.
+
+**Lean verifies the complete proof of the paper’s main result.** Theorem 1 is the conclusion of the entire argument in Sections 2–6. The [Lean formalization](lean/README.md) proves every step needed to get from the graph hypotheses to the cycle bound, with no remaining proof obligations. The conjecture for all positive degrees remains open.
 
 ## Reading the proof
 
