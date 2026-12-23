@@ -27,7 +27,7 @@ def LongContacts (G : V → V → Prop) (K : Finset V) (k : ℕ) : Prop :=
   ∀ a ∈ K, ∃ E : Finset V, E.card ≤ 2 ∧
     ∀ v ∈ K, v ∉ E → ∃ q, Path G K a v q ∧ k + 1 < q.length
 
-private theorem continue_entrance (hp : Entrance G S K r a (p ++ [a]))
+theorem continue_entrance (hp : Entrance G S K r a (p ++ [a]))
     (ks : K ⊆ S) (hq : Path G K a v q) : Path G S r v (p ++ q) := by
   have dis : List.Disjoint p q :=
     fun x hx hx' => hp.early x hx (hq.inside x hx')
@@ -47,7 +47,7 @@ private theorem continue_entrance (hp : Entrance G S K r a (p ++ [a]))
 
 /-- A shortest approach to K. Any vertex on the earlier part with a child
 in K immediately precedes the contact. -/
-private theorem shortest (strong : Strong G S) (ks : K ⊆ S) (ne : K.Nonempty)
+theorem shortest (strong : Strong G S) (ks : K ⊆ S) (ne : K.Nonempty)
     (hr : r ∈ S) :
     ∃ (a : V) (p : List V), Entrance G S K r a (p ++ [a]) ∧
       ∀ z ∈ p, (∃ x ∈ K, G z x) → p.getLast? = some z := by

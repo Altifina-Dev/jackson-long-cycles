@@ -122,8 +122,8 @@ theorem tip_bound (h : GroupProfile D K H B s k E) (ha : a ∈ H) :
     exact mem_sdiff.mpr ⟨h.base.starts ha, ab⟩
   rcases h.kind with ⟨eq, _, large⟩ | ⟨large, _, _⟩
   · rw [threshold, targets, ite_eq_left eq, ite_eq_left eq, ← eq]
-    have := h.floor _ hit
-    rw [← eq] at this
+    rw [← eq] at hit
+    have := h.lower hit
     omega
   have ne : H ≠ B := by intro eq; simp [eq] at large
   rw [threshold, targets, ite_eq_right ne, ite_eq_right ne]

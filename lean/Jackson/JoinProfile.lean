@@ -73,11 +73,13 @@ theorem drop_pairs (h : GroupProfile D K H B s k E) (hx : x ∈ K \ B) :
     exact mem_union_left _ (mem_outNeighbors.mpr ⟨mem_sdiff.mpr ⟨zh, zb⟩, e⟩)
   have step := (card_le_card contain).trans (card_union_le _ _)
   have floor := h.floor x hx
-  omega
+  unfold capacity at floor
+  split at floor <;> omega
 
 theorem lower (h : GroupProfile D K H B s k E) (hx : x ∈ K \ H) :
     k ≤ (outNeighbors D H x).card + E :=
-  h.floor x (sdiff_subset_sdiff_right _ h.base.paired hx)
+  by simpa [capacity, (mem_sdiff.mp hx).2] using
+    h.floor x (sdiff_subset_sdiff_right _ h.base.paired hx)
 
 def threshold (H B : Finset V) (k : ℕ) := if H = B then k / 4 else (H \ B).card / 6
 
